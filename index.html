@@ -1,10 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ayla & Joulia · Boutique — Pyjamas Femme, Alger</title>
-<meta name="description" content="Boutique Ayla & Joulia — Pyjamas Femme, Élégance & Raffinement. Livraison 58 wilayas, paiement à la livraison, commande via WhatsApp.">
+<meta name="description" content="Boutique Ayla & Joulia — Pyjamas Femme, Élégance & Raffinement. Livraison 58 wilayas, paiement à la livraison.">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -79,8 +79,6 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:999px;padding:.85rem 1.8rem;font-weight:600;font-size:.95rem;transition:.25s}
 .btn-ink{background:var(--ink);color:#fff}
 .btn-ink:hover{background:var(--pink)}
-.btn-wa{background:var(--green);color:#fff}
-.btn-wa:hover{background:var(--green-dark)}
 .btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff}
 .start-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#5b7183;z-index:2;text-align:center}
@@ -120,7 +118,6 @@ img{max-width:100%;display:block}
 .price-tbc{font-size:.78rem;color:var(--pink);font-weight:600}
 .addbtn{background:none;border:none;border-bottom:1px solid var(--ink);padding:.15rem 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 .addbtn:hover{color:var(--pink);border-color:var(--pink)}
-.waquick{background:none;border:none;font-size:1.05rem;padding:.1rem .3rem}
 .empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:3rem 0;font-family:'Cormorant Garamond',serif;font-size:1.4rem}
 /* About */
 .about{background:var(--ink);color:#e9e2d4;padding:6rem 0}
@@ -228,7 +225,6 @@ footer a:hover{color:#f2b8cc}
 .sc-actions{display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
 .sc-add{background:#fff;color:var(--ink);border:none;padding:.7rem 1.4rem}
 .sc-add:hover{background:var(--pink);color:#fff}
-.sc-wa{background:var(--green);color:#fff}
 .sc-dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.1rem}
 .sc-dot{width:8px;height:8px;border-radius:99px;border:none;background:rgba(255,255,255,.35);padding:0;transition:.3s}
 .sc-dot.sel{width:26px;background:#f2b8cc}
@@ -353,7 +349,7 @@ footer a:hover{color:#f2b8cc}
     <p data-i18n="hero_p">🌸 Des modèles chics pour votre confort<br>🎀 Qualité • Style • Prix doux<br>🚚 Livraison disponible 58 wilayas<br>📩 Commandez en message privé</p>
     <div class="hero-ctas">
       <a class="btn btn-ink" href="#shop" data-i18n="shop_now">Shop the collection</a>
-      <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener">💬 <span data-i18n="whatsapp">WhatsApp</span></a>
+      <a class="btn" id="heroWa" target="_blank" rel="noopener" href="https://www.instagram.com/boutique56717/">التواصل عبر انستا</a>
     </div>
     <div class="start-scroll"><span data-i18n="start_scroll">Start to scroll</span><span class="chev">⌄</span></div>
   </section>
@@ -372,7 +368,6 @@ footer a:hover{color:#f2b8cc}
           <div class="sc-meta" id="scMeta"></div>
           <div class="sc-actions">
             <button class="btn sc-add" id="scAdd"></button>
-            <button class="btn sc-wa" id="scWa">💬 WhatsApp</button>
           </div>
           <div class="sc-dots" id="scDots"></div>
         </div>
@@ -404,7 +399,7 @@ footer a:hover{color:#f2b8cc}
         <div class="eyebrow2" data-i18n="foot_about">About us</div>
         <h2 data-i18n="about_h">Pyjamas &amp; lingerie,<br>pensés avec amour</h2>
         <p data-i18n="about_p1">✨ Bienvenue chez nous ✨ Boutique indépendante à Alger Centre. Des pyjamas d'hiver chauds et raffinés — polaire, velours et modèles Primark &amp; Disney — sélectionnés pour votre confort, importés avec soin.</p>
-        <p data-i18n="about_p2">Commandez en message privé ou via WhatsApp : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.</p>
+        <p data-i18n="about_p2">Commandez en message privé : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.</p>
         <div class="about-stats">
           <div><strong>58</strong><span data-i18n="stat_wilayas">Wilayas</span></div>
           <div><strong>100%</strong><span data-i18n="stat_cod">Paiement à la livraison</span></div>
@@ -440,7 +435,6 @@ footer a:hover{color:#f2b8cc}
         </div>
         <div>
           <h4 data-i18n="foot_contact">Contact</h4>
-          <a id="footWa" target="_blank" rel="noopener">💬 WhatsApp</a>
           <a href="mailto:joulia16Ayla@gmail.com">✉️ joulia16Ayla@gmail.com</a>
           <p style="font-size:.9rem;margin-top:.4rem">📍 Alger Centre, Algérie<br><span data-i18n="hours">🕐 Tous les jours : 9:00 – 21:00</span></p>
         </div>
@@ -478,7 +472,6 @@ footer a:hover{color:#f2b8cc}
     <div class="row"><span data-i18n="delivery">Livraison</span><span data-i18n="according_wilaya">Selon wilaya</span></div>
     <div class="row total"><span data-i18n="total">Total</span><span id="grandTotal">—</span></div>
     <button class="btn btn-ink" id="checkoutBtn" data-i18n="checkout_now">Passer la commande</button>
-    <button class="btn btn-wa" id="cartWaBtn" data-i18n="cart_wa">💬 Commander via WhatsApp</button>
   </div>
 </aside>
 
@@ -498,7 +491,6 @@ footer a:hover{color:#f2b8cc}
         <div class="qty"><button id="pvMinus">−</button><span id="pvQty">1</span><button id="pvPlus">+</button></div>
         <div style="display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap">
           <button class="btn btn-ink" id="pvAdd" data-i18n="add_cart">Ajouter au panier</button>
-          <button class="btn btn-wa" id="pvWa">💬 <span data-i18n="order_now">Commander</span></button>
         </div>
       </div>
     </div></div>
@@ -514,7 +506,7 @@ footer a:hover{color:#f2b8cc}
         <div class="order-summary" id="orderSummary"></div>
         <div class="form-grid">
           <div class="field"><label data-i18n="full_name">Nom complet *</label><input id="fName" placeholder="Nom et prénom" data-i18n-ph="name_ph"><span class="err" data-i18n="err_name">Veuillez entrer le nom</span></div>
-          <div class="field"><label data-i18n="phone_label">Téléphone (WhatsApp) *</label><input id="fPhone" placeholder="05xxxxxxxx" inputmode="tel"><span class="err" data-i18n="err_phone">Numéro algérien invalide</span></div>
+          <div class="field"><label data-i18n="phone_label">Téléphone *</label><input id="fPhone" placeholder="05xxxxxxxx" inputmode="tel"><span class="err" data-i18n="err_phone">Numéro algérien invalide</span></div>
           <div class="field"><label>Wilaya *</label><select id="fWilaya"><option value="">— Choisir —</option></select><span class="err" data-i18n="err_wilaya">Choisissez la wilaya</span></div>
           <div class="field"><label data-i18n="delivery">Livraison</label>
             <select id="fDeliveryType"><option value="home" data-i18n="opt_home">À domicile (Domicile)</option><option value="desk" data-i18n="opt_desk">Au bureau (Stop Desk)</option></select>
@@ -524,8 +516,8 @@ footer a:hover{color:#f2b8cc}
           <div class="field full"><label data-i18n="address_label">Adresse complète *</label><input id="fAddress" placeholder="Rue, n°, repère…" data-i18n-ph="address_ph"><span class="err" data-i18n="err_address">Veuillez entrer l'adresse</span></div>
           <div class="field full"><label data-i18n="notes_label">Notes (optionnel)</label><input id="fNotes" placeholder="Toute information utile…" data-i18n-ph="notes_ph"></div>
         </div>
-        <button class="btn btn-wa" type="submit" style="width:100%;justify-content:center;margin-top:1.3rem" data-i18n="confirm_wa_btn">✓ Confirmer via WhatsApp</button>
-        <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.6rem" data-i18n="checkout_note">Votre commande sera envoyée par WhatsApp — il ne restera qu'à appuyer sur Envoyer.</p>
+        <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:1.3rem">✓ Confirmer la commande</button>
+        <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.6rem" data-i18n="checkout_note">Votre commande sera envoyée — il ne restera qu'à appuyer sur Envoyer.</p>
       </form>
       <div class="confirm" id="confirmBox">
         <div class="check">✓</div>
@@ -534,7 +526,6 @@ footer a:hover{color:#f2b8cc}
         <p style="color:var(--muted)" id="confirmText"></p>
         <div class="order-summary" id="confirmSummary" style="text-align:left;margin-top:1rem"></div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
-          <a class="btn btn-wa" id="confirmWa" target="_blank" rel="noopener" data-i18n="confirm_wa_short">💬 Confirmer sur WhatsApp</a>
           <button class="btn btn-line" data-close data-i18n="continue_shopping">Continuer mes achats</button>
         </div>
       </div>
@@ -545,8 +536,6 @@ footer a:hover{color:#f2b8cc}
 <script src="products.js"></script>
 <script>
 const CONFIG = {
-  // 👇👇👇 Numéro WhatsApp de la boutique (format international, sans +)
-  WHATSAPP_NUMBER: "213500000000",
   INSTAGRAM: "https://www.instagram.com/boutique56717/",
   FACEBOOK: "https://www.facebook.com/people/Boutique-Ayla-Joulia/61596483507149/",
   TIKTOK: "https://www.tiktok.com/@boutiqueaj62",
@@ -569,10 +558,7 @@ const WILAYAS = [
 // Products are managed in products.js via admin.html
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString("fr-DZ")+" "+CONFIG.CURRENCY;
-const waLink=m=>"https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(m);
-const genericWa=()=>waLink("Bonjour 👋 Je suis intéressée par vos pyjamas. Pouvez-vous me donner les prix et tailles disponibles ?");
 function toast(){}
-["heroWa","footWa"].forEach(id=>{const e=document.getElementById(id);if(e)e.href=genericWa();});
 $("#footIg").href=CONFIG.INSTAGRAM; $("#footFb").href=CONFIG.FACEBOOK; $("#footTk").href=CONFIG.TIKTOK;
 
 let cart=JSON.parse(localStorage.getItem("patike_cart")||"[]");
@@ -617,17 +603,15 @@ function render(){
         ${p.price>0?`<span class="price">${fmt(p.price)}</span>`:`<span class="price-tbc">${t('price_req')}</span>`}
         <span>
           <button class="addbtn" data-add="${p.id}">${t('add_bag')}</button>
-          <button class="waquick" data-wa="${p.id}" title="WhatsApp">💬</button>
         </span>
       </div>
     </article>`).join("")
   : `<div class="empty">${t('no_models')}</div>`;
 }
 $("#grid").addEventListener("click",e=>{
-  const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),wa=e.target.closest("[data-wa]"),card=e.target.closest(".pcard");
+  const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),card=e.target.closest(".pcard");
   if(fav){const id=+fav.dataset.fav; favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id]; saveFavs(); render(); return;}
   if(add){openProduct(+add.dataset.add);return;}
-  if(wa){const p=prod(+wa.dataset.wa); window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${p.name}\n\nMerci de me confirmer le prix et la disponibilité.`),"_blank"); return;}
   if(card){const b=card.querySelector("[data-add]"); if(b) openProduct(+b.dataset.add);}
 });
 
@@ -636,7 +620,7 @@ function openProduct(id){
   $("#pvImg").src=pvProduct.img; $("#pvImg").alt=pvProduct.name;
   $("#pvName").textContent=pvProduct.name; $("#pvDesc").textContent=pvProduct.desc||"";
   $("#pvTitle").textContent=pvProduct.name;
-  $("#pvPriceRow").innerHTML=pvProduct.price>0?`<span class="price" style="font-family:'Cormorant Garamond';font-size:1.4rem">${fmt(pvProduct.price)}</span>`:`<span class="price-tbc">${t('price_wa')}</span>`;
+  $("#pvPriceRow").innerHTML=pvProduct.price>0?`<span class="price" style="font-family:'Cormorant Garamond';font-size:1.4rem">${fmt(pvProduct.price)}</span>`:`<span class="price-tbc">${t('on_request')}</span>`;
   $("#pvQty").textContent=1;
   $("#pvSizes").innerHTML=pvProduct.sizes.map(s=>`<button class="size ${s===pvSize?'sel':''}" data-size="${s}">${s}</button>`).join("");
   openModal("#productModal");
@@ -646,7 +630,6 @@ $("#pvPlus").onclick=()=>{pvQtyVal=Math.min(10,pvQtyVal+1);$("#pvQty").textConte
 $("#pvMinus").onclick=()=>{pvQtyVal=Math.max(1,pvQtyVal-1);$("#pvQty").textContent=pvQtyVal;};
 function addToCart(id,size,qty){const f=cart.find(c=>c.id===id&&c.size===size); if(f)f.qty=Math.min(10,f.qty+qty); else cart.push({id,size,qty}); saveCart(); renderCart(); toast(t('added'));}
 $("#pvAdd").onclick=()=>{ if(pvProduct.sizes.length>1&&!pvSize){toast(t('choose_size'));return;} addToCart(pvProduct.id,pvSize,pvQtyVal); closeModals(); openCart(); };
-$("#pvWa").onclick=()=>{ if(pvProduct.sizes.length>1&&!pvSize){toast(t('choose_size'));return;} window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${pvProduct.name}\n📏 Taille : ${pvSize}\n🔢 Quantité : ${pvQtyVal}${pvProduct.price>0?`\n💰 Prix : ${fmt(pvProduct.price*pvQtyVal)}`:""}\n\nMerci de confirmer.`),"_blank"); };
 
 function subTotal(){return cart.reduce((s,c)=>s+prod(c.id).price*c.qty,0);}
 function hasUnpriced(){return cart.some(c=>prod(c.id).price===0);}
@@ -689,16 +672,7 @@ function summaryHTML(fee){
 function updateSummary(){$("#orderSummary").innerHTML="<strong>"+t('summary')+"</strong>"+summaryHTML(currentFee()); $("#feeHint").textContent=feeHintText();}
 $("#fWilaya").addEventListener("change",updateSummary);
 $("#fDeliveryType").addEventListener("change",updateSummary);
-function buildOrderMessage(o){
-  const items=o.items.map(i=>`• ${i.name} — Taille ${i.size} × ${i.qty}${i.price>0?" = "+fmt(i.price*i.qty):""}`).join("\n");
-  return `🛍️ *Nouvelle commande (site)*\n━━━━━━━━━━━━━━\n🔢 N° : ${o.no}\n\n👤 Nom : ${o.name}\n📱 Tél : ${o.phone}\n🏙️ Wilaya : ${o.wilaya}${o.district?" — "+o.district:""}\n📍 Adresse : ${o.address}\n🚚 Livraison : ${o.deliveryType} (${fmt(o.ship)})\n${o.notes?`📝 Notes : ${o.notes}\n`:""}\n🧾 *Articles :*\n${items}\n💰 *Total estimé : ${fmt(o.total)}*${o.unpriced?" + prix des articles à confirmer":""}\n━━━━━━━━━━━━━━\nMerci de confirmer ma commande ✅`;
-}
 $("#checkoutBtn").onclick=()=>{closeCart(); $("#checkoutForm").style.display="block"; $("#confirmBox").classList.remove("show"); updateSummary(); openModal("#checkoutModal");};
-$("#cartWaBtn").onclick=()=>{
-  if(!cart.length)return;
-  const o={no:"AY-"+Math.floor(100000+Math.random()*899999),items:cart.map(c=>{const p=prod(c.id);return{name:p.name,size:c.size,qty:c.qty,price:p.price};}),total:subTotal(),ship:0,unpriced:hasUnpriced(),name:"—",phone:"—",wilaya:"—",address:"—",deliveryType:"—",notes:""};
-  window.open(waLink(buildOrderMessage(o)),"_blank");
-};
 function markInvalid(id,bad){const f=$("#"+id).closest(".field"); if(f)f.classList.toggle("invalid",bad); return !bad;}
 $("#checkoutForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -713,16 +687,13 @@ $("#checkoutForm").addEventListener("submit",e=>{
   if(!cart.length){toast(t('cart_empty'));return;}
   const fee=currentFee(), typeName=$("#fDeliveryType").value==="desk"?"Stop Desk (bureau)":"Domicile";
   const order={no:"AY-"+Math.floor(100000+Math.random()*899999),name,phone,wilaya:WILAYAS[+wi][0],district,address,notes,deliveryType:typeName,ship:fee,total:subTotal()+fee,unpriced:hasUnpriced(),
-    items:cart.map(c=>{const p=prod(c.id);return{name:p.name,size:c.size,qty:c.qty,price:p.price};}),date:new Date().toISOString(),status:"En attente de confirmation WhatsApp"};
+    items:cart.map(c=>{const p=prod(c.id);return{name:p.name,size:c.size,qty:c.qty,price:p.price};}),date:new Date().toISOString(),status:"En attente de confirmation"};
   orders.push(order); saveOrders();
   $("#checkoutForm").style.display="none";
   $("#orderNo").textContent=order.no;
   $("#confirmText").textContent=t('confirm_thanks').replace('{name}',name.split(" ")[0]);
   $("#confirmSummary").innerHTML="<strong>"+t('summary')+"</strong>"+summaryHTML(fee)+`<div class="row"><span>📍 ${order.wilaya} — ${order.address}</span></div>`;
-  const link=waLink(buildOrderMessage(order));
-  $("#confirmWa").href=link;
   $("#confirmBox").classList.add("show");
-  window.open(link,"_blank");
   cart=[]; saveCart(); renderCart();
 });
 $("#trackForm").addEventListener("submit",e=>{
@@ -731,16 +702,16 @@ $("#trackForm").addEventListener("submit",e=>{
   const box=$("#trackResult"); box.classList.add("show");
   const o=orders.find(x=>x.no===v);
   if(!v){box.innerHTML=t('track_enter');return;}
-  if(!o){box.innerHTML=`${t('track_notfound').replace('{v}',`<b dir="ltr">${v}</b>`)}<br><a class="btn btn-wa" style="margin-top:.7rem;padding:.5rem 1.2rem" href="${genericWa()}" target="_blank">${t('track_ask')}</a>`;return;}
-  box.innerHTML=`🔢 <b dir="ltr">${o.no}</b><span class="status">${o.status}</span><div style="margin-top:.5rem">👤 ${o.name} • 📱 ${o.phone} • 🏙️ ${o.wilaya}<br>🧾 ${o.items.length} ${t('articles')} — ${t('delivery')} : <b>${fmt(o.ship)}</b> · ${t('cod_short')}</div><a class="btn btn-wa" style="margin-top:.8rem;padding:.5rem 1.2rem" href="${waLink(`Bonjour 👋 Je me renseigne sur ma commande ${o.no}. Quel est son statut ?`)}" target="_blank">${t('track_ask')}</a>`;
+  if(!o){box.innerHTML=`${t('track_notfound').replace('{v}',`<b dir="ltr">${v}</b>`)}`;return;}
+  box.innerHTML=`🔢 <b dir="ltr">${o.no}</b><span class="status">${o.status}</span><div style="margin-top:.5rem">👤 ${o.name} • 📱 ${o.phone} • 🏙️ ${o.wilaya}<br>🧾 ${o.items.length} ${t('articles')} — ${t('delivery')} : <b>${fmt(o.ship)}</b> · ${t('cod_short')}</div>`;
 });
 $("#trackOpen").onclick=()=>document.getElementById("track").scrollIntoView({behavior:"smooth"});
 
 /* ===== i18n : FR / EN / AR ===== */
 const I18N={
-fr:{languages:"Langues",hero_h1:"Pyjamas Femme<br><em>Élégance &amp; Raffinement</em>",hero_p:"🌸 Des modèles chics pour votre confort<br>🎀 Qualité • Style • Prix doux<br>🚚 Livraison disponible 58 wilayas<br>📩 Commandez en message privé",shop_now:"Découvrir la collection",whatsapp:"WhatsApp",start_scroll:"Start to scroll",night_p:"Des modèles chics pour votre confort<br>Qualité • Style • Prix doux<br>Paiement à la livraison — 58 wilayas",new_collection:"Nouvelle collection",search_ph:"Rechercher un modèle…",track_btn:"Suivi de commande",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>pensés avec amour",about_p1:"✨ Bienvenue chez nous ✨ Boutique indépendante à Alger Centre. Des pyjamas d'hiver chauds et raffinés — polaire, velours et modèles Primark &amp; Disney — sélectionnés pour votre confort, importés avec soin.",about_p2:"Commandez en message privé ou via WhatsApp : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.",stat_wilayas:"Wilayas",stat_cod:"Paiement à la livraison",stat_fast:"Livraison rapide",track_p:"Entrez le numéro reçu lors de la confirmation (ex : AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Tous les jours : 9:00 – 21:00",cart_title:"Panier",subtotal:"Sous-total",delivery:"Livraison",total:"Total",checkout_now:"Passer la commande",cart_wa:"💬 Commander via WhatsApp",size_label:"Taille",qty_label:"Quantité",add_cart:"Ajouter au panier",order_now:"Commander",confirm_order:"Confirmer la commande",full_name:"Nom complet *",name_ph:"Nom et prénom",phone_label:"Téléphone (WhatsApp) *",choose_wilaya:"— Choisir la wilaya —",opt_home:"À domicile (Domicile)",opt_desk:"Au bureau (Stop Desk)",district_label:"Commune / Quartier",district_ph:"Commune…",pay_label:"Paiement",opt_cod:"Paiement à la livraison 💵",address_label:"Adresse complète *",address_ph:"Rue, n°, repère…",notes_label:"Notes (optionnel)",notes_ph:"Toute information utile…",confirm_wa_btn:"✓ Confirmer via WhatsApp",checkout_note:"Votre commande sera envoyée par WhatsApp — il ne restera qu'à appuyer sur Envoyer.",thanks_title:"Merci ! Commande créée 🎉",confirm_wa_short:"💬 Confirmer sur WhatsApp",continue_shopping:"Continuer mes achats",summary:"Récapitulatif :",err_name:"Veuillez entrer le nom",err_phone:"Numéro algérien invalide",err_wilaya:"Choisissez la wilaya",err_address:"Veuillez entrer l'adresse",err_fields:"⚠️ Vérifiez les champs en rouge",cart_empty:"Votre panier est vide",according_wilaya:"Selon wilaya",on_request:"Sur demande",price_req:"Prix sur demande 💬",price_req_short:"prix",price_wa:"💬 Prix confirmé sur WhatsApp",add_bag:"Add to bag +",no_models:"Aucun modèle trouvé",added:"🛍️ Ajouté au panier",removed:"Retiré du panier",choose_size:"⚠️ Choisissez la taille",remove:"Retirer",fee_choose:"Choisissez la wilaya pour le tarif",confirm_thanks:"Merci {name} ! Dernière étape : envoyez la commande sur WhatsApp pour la confirmer.",track_enter:"⚠️ Entrez le numéro de commande",track_notfound:"Commande {v} introuvable sur cet appareil.",track_ask:"💬 Demander sur WhatsApp",articles:"article(s)",cod_short:"Paiement à la livraison",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Langue : Français"},
-en:{languages:"Languages",hero_h1:"Women's Pyjamas<br><em>Elegance &amp; Refinement</em>",hero_p:"🌸 Chic models for your comfort<br>🎀 Quality • Style • Soft prices<br>🚚 Delivery to 58 wilayas<br>📩 Order by private message",shop_now:"Shop the collection",whatsapp:"WhatsApp",start_scroll:"Start to scroll",night_p:"Chic models for your comfort<br>Quality • Style • Soft prices<br>Cash on delivery — 58 wilayas",new_collection:"New collection",search_ph:"Search a model…",track_btn:"Order tracking",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>made with love",about_p1:"✨ Welcome to our boutique ✨ Independent shop in Alger Centre. Warm, refined winter pyjamas — fleece, velvet and Primark &amp; Disney models — carefully selected for your comfort.",about_p2:"Order by private message or WhatsApp: confirm your order, receive it at home or at the office, and pay only on delivery.",stat_wilayas:"Wilayas",stat_cod:"Cash on delivery",stat_fast:"Fast delivery",track_p:"Enter the number received at confirmation (e.g. AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Every day: 9:00 – 21:00",cart_title:"Cart",subtotal:"Subtotal",delivery:"Delivery",total:"Total",checkout_now:"Checkout",cart_wa:"💬 Order via WhatsApp",size_label:"Size",qty_label:"Quantity",add_cart:"Add to cart",order_now:"Order now",confirm_order:"Confirm order",full_name:"Full name *",name_ph:"First and last name",phone_label:"Phone (WhatsApp) *",choose_wilaya:"— Choose wilaya —",opt_home:"Home delivery (Domicile)",opt_desk:"Office pickup (Stop Desk)",district_label:"Commune / District",district_ph:"Commune…",pay_label:"Payment",opt_cod:"Cash on delivery 💵",address_label:"Full address *",address_ph:"Street, No., landmark…",notes_label:"Notes (optional)",notes_ph:"Any useful information…",confirm_wa_btn:"✓ Confirm via WhatsApp",checkout_note:"Your order will be sent via WhatsApp — just press Send.",thanks_title:"Thank you! Order created 🎉",confirm_wa_short:"💬 Confirm on WhatsApp",continue_shopping:"Continue shopping",summary:"Summary:",err_name:"Please enter your name",err_phone:"Invalid Algerian number",err_wilaya:"Choose your wilaya",err_address:"Please enter the address",err_fields:"⚠️ Check the highlighted fields",cart_empty:"Your cart is empty",according_wilaya:"By wilaya",on_request:"On request",price_req:"Price on request 💬",price_req_short:"price",price_wa:"💬 Price confirmed on WhatsApp",add_bag:"Add to bag +",no_models:"No models found",added:"🛍️ Added to cart",removed:"Removed from cart",choose_size:"⚠️ Choose a size",remove:"Remove",fee_choose:"Choose a wilaya to see the fee",confirm_thanks:"Thank you {name}! Last step: send the order on WhatsApp to confirm.",track_enter:"⚠️ Enter the order number",track_notfound:"Order {v} not found on this device.",track_ask:"💬 Ask on WhatsApp",articles:"item(s)",cod_short:"Cash on delivery",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Language: English"},
-ar:{languages:"اللغات",hero_h1:"بيجامات نسائية<br><em>أناقة ورقي</em>",hero_p:"🌸 موديلات أنيقة لراحتك<br>🎀 جودة • ستايل • أسعار مناسبة<br>🚚 التوصيل متوفر لـ58 ولاية<br>📩 اطلب عبر الرسائل الخاصة",shop_now:"اكتشفي التشكيلة",whatsapp:"واتساب",start_scroll:"مرّري للأسفل",night_p:"موديلات أنيقة لراحتك<br>جودة • ستايل • أسعار مناسبة<br>الدفع عند الاستلام — 58 ولاية",new_collection:"تشكيلة جديدة",search_ph:"ابحث عن موديل…",track_btn:"تتبع الطلب",foot_about:"من نحن",about_h:"بيجامات ولانجري<br>بكل حب",about_p1:"✨ مرحباً بكم عندنا ✨ بوتيك مستقل في الجزائر الوسطى. بيجامات شتوية دافئة وراقية — بولير، مخمل وموديلات Primark &amp; Disney — مختارة بعناية لراحتك.",about_p2:"اطلب عبر الرسائل الخاصة أو واتساب: أكّد طلبك، استلمه في البيت أو المكتب، وادفع فقط عند الاستلام.",stat_wilayas:"ولاية",stat_cod:"الدفع عند الاستلام",stat_fast:"توصيل سريع",track_p:"أدخل رقم الطلب الذي ظهر عند التأكيد (مثال: AY-123456)",track_go:"تتبع",foot_shop:"البوتيك",foot_contact:"تواصل معنا",foot_social:"تابعنا",hours:"🕐 كل يوم: 9:00 – 21:00",cart_title:"السلة",subtotal:"المجموع الفرعي",delivery:"التوصيل",total:"المجموع",checkout_now:"إتمام الطلب",cart_wa:"💬 اطلب عبر واتساب",size_label:"المقاس",qty_label:"الكمية",add_cart:"أضف إلى السلة",order_now:"اطلب الآن",confirm_order:"تأكيد الطلب",full_name:"الاسم الكامل *",name_ph:"الاسم واللقب",phone_label:"رقم الهاتف (واتساب) *",choose_wilaya:"— اختر الولاية —",opt_home:"للباب (Domicile)",opt_desk:"للمكتب (Stop Desk)",district_label:"البلدية / المنطقة",district_ph:"البلدية…",pay_label:"الدفع",opt_cod:"الدفع عند الاستلام 💵",address_label:"العنوان الكامل *",address_ph:"الشارع، رقم المنزل، علامة مميزة…",notes_label:"ملاحظات (اختياري)",notes_ph:"أي معلومة إضافية…",confirm_wa_btn:"✓ تأكيد عبر واتساب",checkout_note:"سيُرسل طلبك عبر واتساب — ما عليك سوى الضغط على إرسال.",thanks_title:"شكراً! تم إنشاء طلبك 🎉",confirm_wa_short:"💬 تأكيد عبر واتساب",continue_shopping:"متابعة التسوق",summary:"ملخص الطلب:",err_name:"المرجو إدخال الاسم",err_phone:"رقم هاتف جزائري غير صحيح",err_wilaya:"المرجو اختيار الولاية",err_address:"المرجو إدخال العنوان",err_fields:"⚠️ صحح الحقول المحددة بالأحمر",cart_empty:"سلتك فارغة",according_wilaya:"حسب الولاية",on_request:"عند التأكيد",price_req:"السعر عند التأكيد 💬",price_req_short:"السعر",price_wa:"💬 السعر يُؤكَّد عبر واتساب",add_bag:"أضف للسلة +",no_models:"لا توجد منتجات مطابقة",added:"🛍️ أُضيف إلى السلة",removed:"تم الحذف من السلة",choose_size:"⚠️ اختر المقاس أولاً",remove:"حذف",fee_choose:"اختر الولاية لمعرفة سعر التوصيل",confirm_thanks:"شكراً {name}! الخطوة الأخيرة: أرسل طلبك عبر واتساب لتأكيده.",track_enter:"⚠️ أدخل رقم الطلب أولاً",track_notfound:"الطلب {v} غير موجود على هذا الجهاز.",track_ask:"💬 اسأل عبر واتساب",articles:"منتج",cod_short:"الدفع عند الاستلام",cat_overview:"الكل",cat_best:"الأكثر مبيعاً",lang_msg:"✓ اللغة: العربية"}
+fr:{languages:"Langues",hero_h1:"Pyjamas Femme<br><em>Élégance &amp; Raffinement</em>",hero_p:"🌸 Des modèles chics pour votre confort<br>🎀 Qualité • Style • Prix doux<br>🚚 Livraison disponible 58 wilayas<br>📩 Commandez en message privé",shop_now:"Découvrir la collection",start_scroll:"Start to scroll",night_p:"Des modèles chics pour votre confort<br>Qualité • Style • Prix doux<br>Paiement à la livraison — 58 wilayas",new_collection:"Nouvelle collection",search_ph:"Rechercher un modèle…",track_btn:"Suivi de commande",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>pensés avec amour",about_p1:"✨ Bienvenue chez nous ✨ Boutique indépendante à Alger Centre. Des pyjamas d'hiver chauds et raffinés — polaire, velours et modèles Primark &amp; Disney — sélectionnés pour votre confort, importés avec soin.",about_p2:"Commandez en message privé : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.",stat_wilayas:"Wilayas",stat_cod:"Paiement à la livraison",stat_fast:"Livraison rapide",track_p:"Entrez le numéro reçu lors de la confirmation (ex : AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Tous les jours : 9:00 – 21:00",cart_title:"Panier",subtotal:"Sous-total",delivery:"Livraison",total:"Total",checkout_now:"Passer la commande",size_label:"Taille",qty_label:"Quantité",add_cart:"Ajouter au panier",confirm_order:"Confirmer la commande",full_name:"Nom complet *",name_ph:"Nom et prénom",phone_label:"Téléphone *",choose_wilaya:"— Choisir la wilaya —",opt_home:"À domicile (Domicile)",opt_desk:"Au bureau (Stop Desk)",district_label:"Commune / Quartier",district_ph:"Commune…",pay_label:"Paiement",opt_cod:"Paiement à la livraison 💵",address_label:"Adresse complète *",address_ph:"Rue, n°, repère…",notes_label:"Notes (optionnel)",notes_ph:"Toute information utile…",checkout_note:"Votre commande sera envoyée — il ne restera qu'à appuyer sur Envoyer.",thanks_title:"Merci ! Commande créée 🎉",continue_shopping:"Continuer mes achats",summary:"Récapitulatif :",err_name:"Veuillez entrer le nom",err_phone:"Numéro algérien invalide",err_wilaya:"Choisissez la wilaya",err_address:"Veuillez entrer l'adresse",err_fields:"⚠️ Vérifiez les champs en rouge",cart_empty:"Votre panier est vide",according_wilaya:"Selon wilaya",on_request:"Sur demande",price_req:"Prix sur demande 💬",price_req_short:"prix",add_bag:"Add to bag +",no_models:"Aucun modèle trouvé",added:"🛍️ Ajouté au panier",removed:"Retiré du panier",choose_size:"⚠️ Choisissez la taille",remove:"Retirer",fee_choose:"Choisissez la wilaya pour le tarif",confirm_thanks:"Merci {name} ! Dernière étape : envoyez la commande pour la confirmer.",track_enter:"⚠️ Entrez le numéro de commande",track_notfound:"Commande {v} introuvable sur cet appareil.",articles:"article(s)",cod_short:"Paiement à la livraison",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Langue : Français"},
+en:{languages:"Languages",hero_h1:"Women's Pyjamas<br><em>Elegance &amp; Refinement</em>",hero_p:"🌸 Chic models for your comfort<br>🎀 Quality • Style • Soft prices<br>🚚 Delivery to 58 wilayas<br>📩 Order by private message",shop_now:"Shop the collection",start_scroll:"Start to scroll",night_p:"Chic models for your comfort<br>Quality • Style • Soft prices<br>Cash on delivery — 58 wilayas",new_collection:"New collection",search_ph:"Search a model…",track_btn:"Order tracking",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>made with love",about_p1:"✨ Welcome to our boutique ✨ Independent shop in Alger Centre. Warm, refined winter pyjamas — fleece, velvet and Primark &amp; Disney models — carefully selected for your comfort.",about_p2:"Order by private message: confirm your order, receive it at home or at the office, and pay only on delivery.",stat_wilayas:"Wilayas",stat_cod:"Cash on delivery",stat_fast:"Fast delivery",track_p:"Enter the number received at confirmation (e.g. AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Every day: 9:00 – 21:00",cart_title:"Cart",subtotal:"Subtotal",delivery:"Delivery",total:"Total",checkout_now:"Checkout",size_label:"Size",qty_label:"Quantity",add_cart:"Add to cart",confirm_order:"Confirm order",full_name:"Full name *",name_ph:"First and last name",phone_label:"Phone *",choose_wilaya:"— Choose wilaya —",opt_home:"Home delivery (Domicile)",opt_desk:"Office pickup (Stop Desk)",district_label:"Commune / District",district_ph:"Commune…",pay_label:"Payment",opt_cod:"Cash on delivery 💵",address_label:"Full address *",address_ph:"Street, No., landmark…",notes_label:"Notes (optional)",notes_ph:"Any useful information…",checkout_note:"Your order will be sent — just press Send.",thanks_title:"Thank you! Order created 🎉",continue_shopping:"Continue shopping",summary:"Summary:",err_name:"Please enter your name",err_phone:"Invalid Algerian number",err_wilaya:"Choose your wilaya",err_address:"Please enter the address",err_fields:"⚠️ Check the highlighted fields",cart_empty:"Your cart is empty",according_wilaya:"By wilaya",on_request:"On request",price_req:"Price on request 💬",price_req_short:"price",add_bag:"Add to bag +",no_models:"No models found",added:"🛍️ Added to cart",removed:"Removed from cart",choose_size:"⚠️ Choose a size",remove:"Remove",fee_choose:"Choose a wilaya to see the fee",confirm_thanks:"Thank you {name}! Last step: send the order to confirm.",track_enter:"⚠️ Enter the order number",track_notfound:"Order {v} not found on this device.",articles:"item(s)",cod_short:"Cash on delivery",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Language: English"},
+ar:{languages:"اللغات",hero_h1:"بيجامات نسائية<br><em>أناقة ورقي</em>",hero_p:"🌸 موديلات أنيقة لراحتك<br>🎀 جودة • ستايل • أسعار مناسبة<br>🚚 التوصيل متوفر لـ58 ولاية<br>📩 اطلب عبر الرسائل الخاصة",shop_now:"اكتشفي التشكيلة",start_scroll:"مرّري للأسفل",night_p:"موديلات أنيقة لراحتك<br>جودة • ستايل • أسعار مناسبة<br>الدفع عند الاستلام — 58 ولاية",new_collection:"تشكيلة جديدة",search_ph:"ابحث عن موديل…",track_btn:"تتبع الطلب",foot_about:"من نحن",about_h:"بيجامات ولانجري<br>بكل حب",about_p1:"✨ مرحباً بكم عندنا ✨ بوتيك مستقل في الجزائر الوسطى. بيجامات شتوية دافئة وراقية — بولير، مخمل وموديلات Primark &amp; Disney — مختارة بعناية لراحتك.",about_p2:"اطلب عبر الرسائل الخاصة: أكّد طلبك، استلمه في البيت أو المكتب، وادفع فقط عند الاستلام.",stat_wilayas:"ولاية",stat_cod:"الدفع عند الاستلام",stat_fast:"توصيل سريع",track_p:"أدخل رقم الطلب الذي ظهر عند التأكيد (مثال: AY-123456)",track_go:"تتبع",foot_shop:"البوتيك",foot_contact:"تواصل معنا",foot_social:"تابعنا",hours:"🕐 كل يوم: 9:00 – 21:00",cart_title:"السلة",subtotal:"المجموع الفرعي",delivery:"التوصيل",total:"المجموع",checkout_now:"إتمام الطلب",size_label:"المقاس",qty_label:"الكمية",add_cart:"أضف إلى السلة",confirm_order:"تأكيد الطلب",full_name:"الاسم الكامل *",name_ph:"الاسم واللقب",phone_label:"رقم الهاتف *",choose_wilaya:"— اختر الولاية —",opt_home:"للباب (Domicile)",opt_desk:"للمكتب (Stop Desk)",district_label:"البلدية / المنطقة",district_ph:"البلدية…",pay_label:"الدفع",opt_cod:"الدفع عند الاستلام 💵",address_label:"العنوان الكامل *",address_ph:"الشارع، رقم المنزل، علامة مميزة…",notes_label:"ملاحظات (اختياري)",notes_ph:"أي معلومة إضافية…",checkout_note:"سيُرسل طلبك — ما عليك سوى الضغط على إرسال.",thanks_title:"شكراً! تم إنشاء طلبك 🎉",continue_shopping:"متابعة التسوق",summary:"ملخص الطلب:",err_name:"المرجو إدخال الاسم",err_phone:"رقم هاتف جزائري غير صحيح",err_wilaya:"المرجو اختيار الولاية",err_address:"المرجو إدخال العنوان",err_fields:"⚠️ صحح الحقول المحددة بالأحمر",cart_empty:"سلتك فارغة",according_wilaya:"حسب الولاية",on_request:"عند التأكيد",price_req:"السعر عند التأكيد 💬",price_req_short:"السعر",add_bag:"أضف للسلة +",no_models:"لا توجد منتجات مطابقة",added:"🛍️ أُضيف إلى السلة",removed:"تم الحذف من السلة",choose_size:"⚠️ اختر المقاس أولاً",remove:"حذف",fee_choose:"اختر الولاية لمعرفة سعر التوصيل",confirm_thanks:"شكراً {name}! الخطوة الأخيرة: أرسل طلبك لتأكيده.",track_enter:"⚠️ أدخل رقم الطلب أولاً",track_notfound:"الطلب {v} غير موجود على هذا الجهاز.",articles:"منتج",cod_short:"الدفع عند الاستلام",cat_overview:"الكل",cat_best:"الأكثر مبيعاً",lang_msg:"✓ اللغة: العربية"}
 };
 const CAT_LABELS={
   "بولير شتوي":{fr:"Polaires",en:"Fleece",ar:"بولير شتوي"},
@@ -748,8 +719,8 @@ const CAT_LABELS={
   "Primark & Disney":{fr:"Primark & Disney",en:"Primark & Disney",ar:"Primark & Disney"},
   "Hoodies & Onesies":{fr:"Hoodies",en:"Hoodies",ar:"Hoodies & Onesies"}
 };
-let LANG="fr"; try{ LANG=localStorage.getItem('patike_lang')||'fr'; }catch(e){}
-if(!I18N[LANG]) LANG="fr";
+let LANG="ar"; try{ LANG=localStorage.getItem('patike_lang')||'ar'; }catch(e){}
+if(!I18N[LANG]) LANG="ar";
 function t(k){ return (I18N[LANG]&&I18N[LANG][k])||I18N.fr[k]||k; }
 function catLabel(c){ if(c==="Overview")return t('cat_overview'); if(c==="Bestsellers")return t('cat_best'); const m=CAT_LABELS[c]; return m?(m[LANG]||m.fr):c; }
 function applyLang(){
@@ -842,7 +813,6 @@ function restartAuto(){ if(scVisible){ stopAuto(); startAuto(); } }
 $("#scNext").addEventListener("click",()=>{ showSlide(scIdx+1); restartAuto(); });
 $("#scPrev").addEventListener("click",()=>{ showSlide(scIdx-1); restartAuto(); });
 $("#scAdd").addEventListener("click",()=>openProduct(FEATURED[scIdx].id));
-$("#scWa").addEventListener("click",()=>{ const p=prod(FEATURED[scIdx].id); window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${p.name}\n\nMerci de me confirmer le prix et la disponibilité.`),"_blank"); });
 new IntersectionObserver(es=>{ es.forEach(en=>{ scVisible=en.isIntersecting; if(scVisible) startAuto(); else stopAuto(); }); },{root:scroller,threshold:.25}).observe(document.getElementById("nightSec"));
 showSlide(0,true);
 
