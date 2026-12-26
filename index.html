@@ -1,0 +1,833 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayla &amp; Joulia · Boutique — Pyjamas Femme, Alger</title>
+<meta name="description" content="Boutique Ayla & Joulia — Pyjamas Femme, Élégance & Raffinement. Livraison 58 wilayas, paiement à la livraison, commande via WhatsApp.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1a17; --cream:#faf6ef; --sky:#d9e6ed; --navy:#0a1230; --pink:#c2436b; --pink-soft:#f6e3ea;
+  --muted:#7d766c; --line:#e4dacb; --green:#25d366; --green-dark:#1da851; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter','Cairo',sans-serif;background:var(--ink);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.serif{font-family:'Cormorant Garamond',serif}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+/* Frame like Patike */
+.frame{position:fixed;inset:10px;border-radius:34px;overflow:hidden;background:var(--sky);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.scroller{height:100%;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;position:relative}
+.scroller::-webkit-scrollbar{width:0}
+/* Preloader */
+.preloader{position:fixed;inset:0;z-index:200}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:#fffdf8;transition:transform .9s cubic-bezier(.625,.05,0,1)}
+.door-l{left:0}.door-r{right:0}
+.preloader.done .door-l{transform:translateX(-103%)}
+.preloader.done .door-r{transform:translateX(103%)}
+.preloader.done{pointer-events:none;visibility:hidden;transition:visibility 0s .95s}
+.pre-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .25s}
+.preloader.done .pre-c{opacity:0}
+.pre-c img{width:min(300px,70vw)}
+.pre-c span{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#8a8172}
+/* Pill header */
+.pill{position:fixed;top:26px;left:50%;transform:translateX(-50%);z-index:90;width:min(740px,calc(100% - 36px));display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.45rem .55rem .45rem .7rem;border-radius:999px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);color:var(--ink);transition:background .4s,color .4s}
+.pill.dark-mode{background:rgba(8,12,32,.55);border-color:rgba(255,255,255,.18);color:#fff}
+.pill-logo{display:flex;align-items:center;gap:.55rem}
+.pill-logo img{height:44px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:999px;padding:2px 6px}
+.pill-logo .wm{font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+.pill-actions{display:flex;align-items:center;gap:.45rem}
+.pbtn{width:42px;height:42px;border-radius:50%;border:none;display:grid;place-items:center;font-size:1rem;position:relative;background:rgba(255,255,255,.75);color:var(--ink)}
+.pbtn.darkb{background:var(--ink);color:#fff}
+.pill.dark-mode .pbtn{background:rgba(255,255,255,.16);color:#fff}
+.pill.dark-mode .pbtn.darkb{background:#fff;color:var(--ink)}
+.pbtn .cnt{position:absolute;bottom:1px;right:1px;background:var(--ink);color:#fff;font-size:.62rem;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
+.pill.dark-mode .cnt{background:#fff;color:var(--ink)}
+.divider{width:1px;height:22px;background:currentColor;opacity:.25}
+.grid-dots{display:grid;grid-template-columns:repeat(3,4px);gap:3px}
+.grid-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;display:block}
+/* Side tab */
+.side-tab{position:fixed;right:10px;top:54%;z-index:85;background:#101010;color:#fff;writing-mode:vertical-rl;padding:.9rem .45rem;border-radius:10px 0 0 10px;font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+.side-tab b{display:block;font-size:11px;letter-spacing:0;margin-bottom:.5rem}
+/* Mega menu */
+.mega{position:fixed;inset:0;z-index:120;background:var(--navy);color:#eef2f8;display:none;flex-direction:column;padding:2rem clamp(1.2rem,6vw,5rem)}
+.mega.open{display:flex}
+.mega-top{display:flex;justify-content:space-between;align-items:center}
+.mega-top img{height:52px;background:#fff;border-radius:999px;padding:3px 8px}
+.mega-close{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem}
+.mega nav{margin:auto 0;display:flex;flex-direction:column;gap:.4rem}
+.mega nav a{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:600;line-height:1.25;width:max-content;max-width:100%}
+.mega nav a:hover{color:#f2b8cc}
+.mega .cats-line{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9fb0d8;display:flex;gap:1.6rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem}
+.mega .cats-line a:hover{color:#fff}
+/* Hero */
+.hero{min-height:100svh;position:relative;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7.5rem 1.4rem 6rem;overflow:hidden}
+.cloud{position:absolute;background:#fff;border-radius:50%;filter:blur(45px);opacity:.75;pointer-events:none}
+.hero-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#5b7183;font-weight:600;position:relative;z-index:2}
+.hero .script{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--pink);margin:.4rem 0 .2rem;position:relative;z-index:2}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.08;position:relative;z-index:2}
+.hero h1 em{font-style:italic;color:var(--pink)}
+.hero p{position:relative;z-index:2;color:#54687a;margin:1.1rem auto 1.8rem;max-width:520px;font-size:.98rem;line-height:1.8}
+.hero-ctas{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:999px;padding:.85rem 1.8rem;font-weight:600;font-size:.95rem;transition:.25s}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--pink)}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:hover{background:var(--green-dark)}
+.btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.start-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#5b7183;z-index:2;text-align:center}
+.start-scroll .chev{display:block;font-size:1rem;margin-top:.35rem;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* Night section */
+.night{min-height:52svh;position:relative;background:var(--navy);color:#e9eefb;display:grid;place-items:center;text-align:center;padding:3.8rem 1.5rem;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.night .inner{position:relative;z-index:2}
+.night .script{font-size:clamp(2.6rem,7vw,4.4rem);color:#f2b8cc}
+.night p{letter-spacing:.32em;text-transform:uppercase;font-size:10px;color:#9fb0d8;margin-top:1rem;line-height:2}
+/* Shop */
+.shop{background:var(--cream);padding:5.5rem 0 6rem}
+.wrap{width:min(1180px,92%);margin:auto}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.shop-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:600;line-height:1}
+.shop-head h2 small{display:block;font-size:.72rem;font-family:'Inter';letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.shop-cats{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.85rem}
+.shop-cats button{background:none;border:none;border-bottom:1px solid transparent;padding:.2rem 0;font-weight:500;color:var(--muted)}
+.shop-cats button.active{color:var(--ink);border-color:var(--ink)}
+.shop-tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.shop-tools input,.shop-tools select{padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:inherit;font-size:.9rem}
+.shop-tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:2.2rem 1.5rem}
+.pcard{background:transparent;border:none;text-align:left;padding:0}
+.pcard-img{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:.35rem .7rem;border-radius:999px}
+.fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-size:.95rem}
+.fav.active{color:#d63a63}
+.pcard .cat{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.9rem}
+.pcard h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;line-height:1.3;margin:.25rem 0}
+.pcard .meta{font-size:.82rem;color:var(--muted)}
+.pcard .rowline{display:flex;justify-content:space-between;align-items:center;margin-top:.55rem}
+.price{font-weight:600;font-size:.95rem}
+.price-tbc{font-size:.78rem;color:var(--pink);font-weight:600}
+.addbtn{background:none;border:none;border-bottom:1px solid var(--ink);padding:.15rem 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.addbtn:hover{color:var(--pink);border-color:var(--pink)}
+.waquick{background:none;border:none;font-size:1.05rem;padding:.1rem .3rem}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:3rem 0;font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+/* About */
+.about{background:var(--ink);color:#e9e2d4;padding:6rem 0}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+.about-logo{background:#fff;border-radius:18px;padding:2rem}
+.about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:600;color:#fff}
+.about .eyebrow2{color:#c9a86a;font-size:10px;letter-spacing:.34em;text-transform:uppercase;margin-bottom:.8rem}
+.about p{color:#bdb4a4;line-height:1.9;margin-top:1rem;font-size:.98rem}
+.about-stats{display:flex;gap:2.2rem;margin-top:2rem;flex-wrap:wrap}
+.about-stats div strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;display:block}
+.about-stats div span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#8d8577}
+/* Track */
+.track{background:var(--cream);padding:0 0 5.5rem}
+.track-box{border:1px solid var(--line);border-radius:20px;padding:2rem;background:#fff;max-width:680px;margin:auto}
+.track-box h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem}
+.track-box form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.track-box input{flex:1;min-width:200px;padding:.8rem 1.1rem;border-radius:999px;border:1px solid var(--line);font-family:inherit}
+.track-result{margin-top:1.1rem;display:none;background:var(--pink-soft);border-radius:12px;padding:1rem 1.2rem;font-size:.92rem}
+.track-result.show{display:block}
+.status{display:inline-block;background:var(--ink);color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;margin-inline-start:.5rem}
+/* Footer */
+footer{background:var(--ink);color:#b9b0a0;padding:4.5rem 0 1.8rem}
+.foot-big{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,7vw,4.2rem);color:#fff;text-align:center}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin:2.5rem 0;border-top:1px solid #33302a;padding-top:2.2rem}
+footer h4{color:#fff;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.9rem}
+footer a{display:block;padding:.28rem 0;font-size:.92rem}
+footer a:hover{color:#f2b8cc}
+.foot-copy{text-align:center;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#6f675b;border-top:1px solid #33302a;padding-top:1.4rem}
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+/* Drawer + modals */
+.overlay{position:fixed;inset:0;background:rgba(10,12,26,.55);z-index:100;opacity:0;pointer-events:none;transition:.25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--cream);z-index:110;transform:translateX(105%);transition:.32s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+.x{background:none;border:none;font-size:1.3rem}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.4rem}
+.cart-empty{text-align:center;color:var(--muted);padding:3rem 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.citem{display:flex;gap:.8rem;border-bottom:1px solid var(--line);padding:.9rem 0}
+.citem img{width:64px;height:80px;object-fit:cover;border-radius:6px}
+.citem-info{flex:1}.citem-info h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.3}
+.citem-info .meta{font-size:.78rem;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem;margin-top:.35rem;background:#fff}
+.qty button{border:none;background:none;font-weight:700;width:20px}
+.rm{background:none;border:none;color:#c0392b;font-size:.75rem;margin-inline-start:.6rem}
+.drawer-foot{border-top:1px solid var(--line);padding:1.2rem 1.4rem;background:#fff}
+.row{display:flex;justify-content:space-between;font-size:.92rem;padding:.22rem 0}
+.row.total{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.7rem}
+.drawer-foot .btn{width:100%;justify-content:center;margin-top:.65rem}
+.modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:1rem}
+.modal.show{display:grid}
+.modal-bg{position:absolute;inset:0;background:rgba(10,12,26,.6)}
+.modal-box{position:relative;background:var(--cream);border-radius:20px;width:min(760px,100%);max-height:92dvh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--cream);z-index:2}
+.modal-head h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+.modal-body{padding:1.4rem}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.pv img{width:100%;height:400px;object-fit:cover;border-radius:10px}
+.pv h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;line-height:1.25}
+.pv p{color:var(--muted);font-size:.92rem;margin-top:.4rem}
+.label{font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin:1rem 0 .45rem}
+.sizes{display:flex;gap:.45rem;flex-wrap:wrap}
+.size{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:.45rem 1rem;font-weight:600}
+.size.sel{background:var(--ink);color:#fff}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.field{display:flex;flex-direction:column;gap:.25rem}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.85rem}
+.field input,.field select,.field textarea{padding:.75rem 1rem;border:1px solid var(--line);border-radius:12px;font-family:inherit;background:#fff;width:100%}
+.err{color:#c0392b;font-size:.76rem;font-weight:600;display:none}
+.field.invalid input,.field.invalid select{border-color:#c0392b}
+.field.invalid .err{display:block}
+.hint{font-size:.78rem;color:var(--pink);font-weight:600}
+.order-summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.2rem;font-size:.92rem}
+.confirm{display:none;text-align:center;padding:1rem 0}
+.confirm.show{display:block}
+.check{width:78px;height:78px;border-radius:50%;border:1.5px solid var(--green-dark);color:var(--green-dark);display:grid;place-items:center;font-size:2rem;margin:0 auto 1rem}
+.order-no{background:var(--ink);color:#f2b8cc;display:inline-block;padding:.4rem 1.3rem;border-radius:999px;letter-spacing:.18em;font-weight:600;margin:.6rem 0 1rem}
+.mega-langs{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem;font-size:.85rem;color:#9fb0d8}
+.mega-langs button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.45rem 1.1rem;font-weight:600}
+.mega-langs button.sel{background:#fff;color:var(--navy);border-color:#fff}
+[dir="rtl"] .pcard{text-align:right}
+[dir="rtl"] .drawer{right:auto;left:0;transform:translateX(-105%)}
+[dir="rtl"] .drawer.open{transform:none}
+/* Rotating featured product (Patike-style changing products) */
+.night{transition:background-color .9s ease}
+.night .inner{width:100%;max-width:600px}
+.showcase{display:flex;align-items:center;gap:1rem;margin-top:2.2rem;direction:ltr;width:100%}
+.sc-arrow{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;font-size:1.4rem;line-height:1}
+.sc-arrow:hover{background:rgba(255,255,255,.18)}
+.sc-main{flex:1;min-width:0;max-width:330px;text-align:center;margin-inline:auto}
+#scImg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:opacity .3s ease,transform .3s ease}
+#scImg.sc-fade{opacity:0;transform:translateY(10px) scale(.985)}
+.sc-name{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;color:#fff;margin-top:1rem;line-height:1.25}
+.sc-meta{color:#aebfe2;font-size:.82rem;margin-top:.3rem}
+.sc-actions{display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.sc-add{background:#fff;color:var(--ink);border:none;padding:.7rem 1.4rem}
+.sc-add:hover{background:var(--pink);color:#fff}
+.sc-wa{background:var(--green);color:#fff}
+.sc-dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.1rem}
+.sc-dot{width:8px;height:8px;border-radius:99px;border:none;background:rgba(255,255,255,.35);padding:0;transition:.3s}
+.sc-dot.sel{width:26px;background:#f2b8cc}
+@media(max-width:640px){
+  .night p{letter-spacing:.16em;font-size:9px;line-height:1.9}
+  .night .script{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .sc-arrow{width:38px;height:38px;font-size:1.2rem}
+  .showcase{gap:.5rem;margin-top:1.4rem}
+  .pill-logo img{max-width:104px;height:38px}
+  .pbtn{width:38px;height:38px}
+}
+@media(max-width:820px){
+  .frame{inset:6px;border-radius:24px}
+  .pill{top:16px;width:calc(100% - 24px)}
+  .pill-logo .wm{display:none}
+  .side-tab{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .pv,.form-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);gap:1.4rem .8rem}
+  .pcard h3{font-size:1.05rem}
+  .pcard .meta{font-size:.75rem}
+}
+</style>
+<script>try{var __t=localStorage.getItem('patike_theme');if(!__t)__t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<style>
+:root[data-theme="dark"]{color-scheme:dark;--cream:#211a20;--sky:#16232e;--line:#4a3644;--muted:#c9a3b2;--ink:#f5e9ef;background:#1c1a17}
+:root[data-theme="dark"] body{background:#141114;color:#f5e9ef}
+:root[data-theme="dark"] .shop,:root[data-theme="dark"] .track{background:#211a20}
+:root[data-theme="dark"] .shop-tools input,:root[data-theme="dark"] .shop-tools select,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select,:root[data-theme="dark"] .track-box,:root[data-theme="dark"] .order-summary,:root[data-theme="dark"] .qty{background:#2b1f28;color:#f5e9ef;border-color:#4a3644}
+:root[data-theme="dark"] .hero p{color:#b8c9d4}
+:root[data-theme="dark"] .eyebrow{color:#9fc0d4}
+:root[data-theme="dark"] .start-scroll{color:#9fc0d4}
+:root[data-theme="dark"] .modal-box,:root[data-theme="dark"] .drawer{background:#211a20;color:#f5e9ef}
+:root[data-theme="dark"] .drawer-foot{background:#2b1f28}
+:root[data-theme="dark"] .about{background:#17121a}
+:root[data-theme="dark"] .track-result{background:#33202e}
+:root[data-theme="dark"] .btn-ink{background:var(--pink);color:#fff}
+:root[data-theme="dark"] .addbtn{border-color:#9fc0d4;color:#cfe0ea}
+:root[data-theme="dark"] .price-tbc{color:#ff8fab}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="door door-l"></div><div class="door door-r"></div>
+  <div class="pre-c">
+    <img src="images/logo.png" alt="Ayla & Joulia Boutique">
+    <span>Boutique · Alger</span>
+  </div>
+</div>
+
+<!-- Floating pill header -->
+<header class="pill" id="pill">
+  <a class="pill-logo" href="#top">
+    <img src="images/logo.png" alt="Ayla & Joulia">
+    <span class="wm">Ayla &amp; Joulia</span>
+  </a>
+  <div class="pill-actions">
+    <button class="pbtn" id="langBtn" aria-label="Language / اللغة" title="Language / اللغة" style="font-weight:700;font-size:.78rem">FR</button>
+    <button class="pbtn" id="themeToggle" aria-label="Mode nuit / jour" title="Mode nuit / jour">🌙</button>
+    <button class="pbtn darkb" id="menuBtn" aria-label="Menu">
+      <span class="grid-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <span class="divider"></span>
+    <button class="pbtn" id="cartBtn" aria-label="Panier">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+      <span class="cnt js-cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="side-tab"><b>A&amp;J</b>Boutique</div>
+
+<!-- Mega menu -->
+<div class="mega" id="mega">
+  <div class="mega-top">
+    <img src="images/logo.png" alt="Ayla & Joulia">
+    <button class="mega-close" id="menuClose" aria-label="Fermer">✕</button>
+  </div>
+  <div class="mega-langs">
+    <span>🌐 <span data-i18n="languages">Langues</span></span>
+    <button data-setlang="ar">العربية</button>
+    <button data-setlang="fr">Français</button>
+    <button data-setlang="en">English</button>
+  </div>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#shop" data-goto-cat="Bestsellers">Bestsellers</a>
+    <a href="#about" data-i18n="foot_about">About us</a>
+    <a href="#track" data-i18n="track_btn">Order tracking</a>
+    <a href="#contact" data-i18n="foot_contact">Contact</a>
+  </nav>
+  <div class="cats-line">
+    <a href="#shop" data-goto-cat="بولير شتوي">Polaires</a>
+    <a href="#shop" data-goto-cat="مخمل وقاطيفة">Velours</a>
+    <a href="#shop" data-goto-cat="Primark & Disney">Primark &amp; Disney</a>
+    <a href="#shop" data-goto-cat="Hoodies & Onesies">Hoodies</a>
+  </div>
+</div>
+
+<div class="frame">
+<div class="scroller" id="scroller">
+
+  <!-- Hero (sky) -->
+  <section class="hero" id="top" data-dark="0">
+    <div class="cloud" style="width:420px;height:180px;top:12%;left:6%"></div>
+    <div class="cloud" style="width:520px;height:220px;bottom:8%;right:4%"></div>
+    <div class="cloud" style="width:300px;height:140px;top:45%;left:38%"></div>
+    <svg class="hero-lines" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="rgba(70,110,140,.20)" stroke-width="1" fill="none">
+        <path d="M0 180 L420 420 L1200 120"/><path d="M120 700 L520 260 L900 480 L1200 200"/>
+        <path d="M0 520 L640 300 L1200 560"/><path d="M300 0 L560 700"/><path d="M900 0 L760 700"/>
+      </g>
+    </svg>
+    <div class="eyebrow">Boutique Ayla &amp; Joulia — Alger</div>
+    <div class="script">Bienvenue chez nous</div>
+    <h1 data-i18n="hero_h1">Pyjamas Femme<br><em>Élégance &amp; Raffinement</em></h1>
+    <p data-i18n="hero_p">🌸 Des modèles chics pour votre confort<br>🎀 Qualité • Style • Prix doux<br>🚚 Livraison disponible 58 wilayas<br>📩 Commandez en message privé</p>
+    <div class="hero-ctas">
+      <a class="btn btn-ink" href="#shop" data-i18n="shop_now">Shop the collection</a>
+      <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener">💬 <span data-i18n="whatsapp">WhatsApp</span></a>
+    </div>
+    <div class="start-scroll"><span data-i18n="start_scroll">Start to scroll</span><span class="chev">⌄</span></div>
+  </section>
+
+  <!-- Night -->
+  <section class="night" id="nightSec" data-dark="1">
+    <canvas id="stars"></canvas>
+    <div class="inner rv">
+      <div class="script">Confort &amp; Douceur</div>
+      <p data-i18n="night_p">Des modèles chics pour votre confort<br>Qualité • Style • Prix doux<br>Paiement à la livraison — 58 wilayas</p>
+      <div class="showcase" id="showcase">
+        <button class="sc-arrow" id="scPrev" aria-label="Précédent">‹</button>
+        <div class="sc-main">
+          <img id="scImg" src="images/p1-velours.jpg" alt="">
+          <div class="sc-name" id="scName"></div>
+          <div class="sc-meta" id="scMeta"></div>
+          <div class="sc-actions">
+            <button class="btn sc-add" id="scAdd"></button>
+            <button class="btn sc-wa" id="scWa">💬 WhatsApp</button>
+          </div>
+          <div class="sc-dots" id="scDots"></div>
+        </div>
+        <button class="sc-arrow" id="scNext" aria-label="Suivant">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head rv">
+        <h2><small data-i18n="new_collection">Nouvelle collection</small>Shop</h2>
+        <div class="shop-cats" id="cats"></div>
+      </div>
+      <div class="shop-tools">
+        <input id="search" type="search" placeholder="Rechercher un modèle…" data-i18n-ph="search_ph">
+        <button class="btn btn-line" id="trackOpen" type="button" data-i18n="track_btn">Suivi de commande</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about" data-dark="1">
+    <div class="wrap about-grid">
+      <div class="about-logo rv"><img src="images/logo.png" alt="Ayla & Joulia Boutique"></div>
+      <div class="rv">
+        <div class="eyebrow2" data-i18n="foot_about">About us</div>
+        <h2 data-i18n="about_h">Pyjamas &amp; lingerie,<br>pensés avec amour</h2>
+        <p data-i18n="about_p1">✨ Bienvenue chez nous ✨ Boutique indépendante à Alger Centre. Des pyjamas d'hiver chauds et raffinés — polaire, velours et modèles Primark &amp; Disney — sélectionnés pour votre confort, importés avec soin.</p>
+        <p data-i18n="about_p2">Commandez en message privé ou via WhatsApp : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.</p>
+        <div class="about-stats">
+          <div><strong>58</strong><span data-i18n="stat_wilayas">Wilayas</span></div>
+          <div><strong>100%</strong><span data-i18n="stat_cod">Paiement à la livraison</span></div>
+          <div><strong>24–48h</strong><span data-i18n="stat_fast">Livraison rapide</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track -->
+  <section class="track" id="track">
+    <div class="wrap">
+      <div class="track-box rv">
+        <h3 data-i18n="track_btn">Suivi de commande</h3>
+        <p style="color:var(--muted);font-size:.9rem" data-i18n="track_p">Entrez le numéro reçu lors de la confirmation (ex : AY-123456)</p>
+        <form id="trackForm">
+          <input id="trackInput" placeholder="AY-000000" dir="ltr" style="text-align:center">
+          <button class="btn btn-ink" type="submit" data-i18n="track_go">Track</button>
+        </form>
+        <div class="track-result" id="trackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-big">Ayla &amp; Joulia</div>
+      <div class="foot-cols">
+        <div>
+          <h4 data-i18n="foot_shop">Boutique</h4>
+          <a href="#shop">Shop</a><a href="#about" data-i18n="foot_about">About us</a><a href="#track" data-i18n="track_btn">Order tracking</a>
+        </div>
+        <div>
+          <h4 data-i18n="foot_contact">Contact</h4>
+          <a id="footWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a href="mailto:joulia16Ayla@gmail.com">✉️ joulia16Ayla@gmail.com</a>
+          <p style="font-size:.9rem;margin-top:.4rem">📍 Alger Centre, Algérie<br><span data-i18n="hours">🕐 Tous les jours : 9:00 – 21:00</span></p>
+        </div>
+        <div>
+          <h4 data-i18n="foot_social">Social</h4>
+          <a id="footIg" target="_blank" rel="noopener">Instagram — @boutique56717</a>
+          <a id="footFb" target="_blank" rel="noopener">Facebook — Boutique A&amp;J</a>
+          <a id="footTk" target="_blank" rel="noopener">TikTok — @boutiqueaj62</a>
+        </div>
+      </div>
+      <div class="foot-copy">© <span id="year"></span> Boutique Ayla &amp; Joulia — All rights reserved</div>
+    </div>
+  </footer>
+
+</div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3><span data-i18n="cart_title">Panier</span> <span id="drawerCount"></span></h3><button class="x" id="closeDrawer">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="row"><span data-i18n="subtotal">Sous-total</span><span id="subTotal">—</span></div>
+    <div class="row"><span data-i18n="delivery">Livraison</span><span data-i18n="according_wilaya">Selon wilaya</span></div>
+    <div class="row total"><span data-i18n="total">Total</span><span id="grandTotal">—</span></div>
+    <button class="btn btn-ink" id="checkoutBtn" data-i18n="checkout_now">Passer la commande</button>
+    <button class="btn btn-wa" id="cartWaBtn" data-i18n="cart_wa">💬 Commander via WhatsApp</button>
+  </div>
+</aside>
+
+<div class="modal" id="productModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="pvTitle"></h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body"><div class="pv">
+      <img id="pvImg" alt="">
+      <div>
+        <h3 id="pvName"></h3>
+        <p id="pvDesc"></p>
+        <div id="pvPriceRow" style="margin-top:.6rem"></div>
+        <label class="label" data-i18n="size_label">Taille</label>
+        <div class="sizes" id="pvSizes"></div>
+        <label class="label" data-i18n="qty_label">Quantité</label>
+        <div class="qty"><button id="pvMinus">−</button><span id="pvQty">1</span><button id="pvPlus">+</button></div>
+        <div style="display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap">
+          <button class="btn btn-ink" id="pvAdd" data-i18n="add_cart">Ajouter au panier</button>
+          <button class="btn btn-wa" id="pvWa">💬 <span data-i18n="order_now">Commander</span></button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <div class="modal-head"><h3 data-i18n="confirm_order">Confirmer la commande</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <form id="checkoutForm" novalidate>
+        <div class="order-summary" id="orderSummary"></div>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="full_name">Nom complet *</label><input id="fName" placeholder="Nom et prénom" data-i18n-ph="name_ph"><span class="err" data-i18n="err_name">Veuillez entrer le nom</span></div>
+          <div class="field"><label data-i18n="phone_label">Téléphone (WhatsApp) *</label><input id="fPhone" placeholder="05xxxxxxxx" inputmode="tel"><span class="err" data-i18n="err_phone">Numéro algérien invalide</span></div>
+          <div class="field"><label>Wilaya *</label><select id="fWilaya"><option value="">— Choisir —</option></select><span class="err" data-i18n="err_wilaya">Choisissez la wilaya</span></div>
+          <div class="field"><label data-i18n="delivery">Livraison</label>
+            <select id="fDeliveryType"><option value="home" data-i18n="opt_home">À domicile (Domicile)</option><option value="desk" data-i18n="opt_desk">Au bureau (Stop Desk)</option></select>
+            <span class="hint" id="feeHint"></span></div>
+          <div class="field"><label data-i18n="district_label">Commune / Quartier</label><input id="fDistrict" placeholder="Commune…" data-i18n-ph="district_ph"></div>
+          <div class="field"><label data-i18n="pay_label">Paiement</label><select id="fPay"><option data-i18n="opt_cod">Paiement à la livraison 💵</option></select></div>
+          <div class="field full"><label data-i18n="address_label">Adresse complète *</label><input id="fAddress" placeholder="Rue, n°, repère…" data-i18n-ph="address_ph"><span class="err" data-i18n="err_address">Veuillez entrer l'adresse</span></div>
+          <div class="field full"><label data-i18n="notes_label">Notes (optionnel)</label><input id="fNotes" placeholder="Toute information utile…" data-i18n-ph="notes_ph"></div>
+        </div>
+        <button class="btn btn-wa" type="submit" style="width:100%;justify-content:center;margin-top:1.3rem" data-i18n="confirm_wa_btn">✓ Confirmer via WhatsApp</button>
+        <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.6rem" data-i18n="checkout_note">Votre commande sera envoyée par WhatsApp — il ne restera qu'à appuyer sur Envoyer.</p>
+      </form>
+      <div class="confirm" id="confirmBox">
+        <div class="check">✓</div>
+        <h3 class="serif" style="font-size:2rem" data-i18n="thanks_title">Merci ! Commande créée 🎉</h3>
+        <div><span class="order-no" id="orderNo" dir="ltr"></span></div>
+        <p style="color:var(--muted)" id="confirmText"></p>
+        <div class="order-summary" id="confirmSummary" style="text-align:left;margin-top:1rem"></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
+          <a class="btn btn-wa" id="confirmWa" target="_blank" rel="noopener" data-i18n="confirm_wa_short">💬 Confirmer sur WhatsApp</a>
+          <button class="btn btn-line" data-close data-i18n="continue_shopping">Continuer mes achats</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script>
+const CONFIG = {
+  // 👇👇👇 Numéro WhatsApp de la boutique (format international, sans +)
+  WHATSAPP_NUMBER: "213500000000",
+  INSTAGRAM: "https://www.instagram.com/boutique56717/",
+  FACEBOOK: "https://www.facebook.com/people/Boutique-Ayla-Joulia/61596483507149/",
+  TIKTOK: "https://www.tiktok.com/@boutiqueaj62",
+  CURRENCY: "DA"
+};
+const WILAYAS = [
+  ["Adrar",1100,600],["Chlef",800,500],["Laghouat",900,500],["Oum El Bouaghi",700,400],["Batna",800,400],
+  ["Béjaïa",700,400],["Biskra",800,500],["Béchar",1100,600],["Blida",500,400],["Bouira",700,400],
+  ["Tamanrasset",1300,800],["Tébessa",700,500],["Tlemcen",800,400],["Tiaret",800,400],["Tizi Ouzou",700,400],
+  ["Alger",500,400],["Djelfa",900,400],["Jijel",700,400],["Sétif",800,400],["Saïda",700,400],
+  ["Skikda",800,400],["Sidi Bel Abbès",800,400],["Annaba",700,400],["Guelma",800,400],["Constantine",600,400],
+  ["Médéa",700,400],["Mostaganem",700,400],["M'Sila",800,400],["Mascara",700,400],["Ouargla",900,500],
+  ["Oran",700,400],["El Bayadh",1000,500],["Illizi",1300,600],["Bordj Bou Arréridj",600,400],["Boumerdès",700,400],
+  ["El Tarf",800,400],["Tindouf",1600,800],["Tissemsilt",1300,600],["El Oued",800,400],["Khenchela",800,500],
+  ["Souk Ahras",600,400],["Tipaza",700,500],["Mila",700,400],["Aïn Defla",700,400],["Naâma",1000,500],
+  ["Aïn Témouchent",800,400],["Ghardaïa",900,400],["Relizane",700,400],["Timimoun",1300,600],["Bordj Badji Mokhtar",1300,600],
+  ["Ouled Djellal",900,600],["Béni Abbès",1100,500],["In Salah",1300,null],["In Guezzam",1300,null],["Touggourt",900,600],
+  ["Djanet",1300,null],["El M'Ghair",900,null],["El Meniaa",1000,500]
+];
+// Products are managed in products.js via admin.html
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("fr-DZ")+" "+CONFIG.CURRENCY;
+const waLink=m=>"https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(m);
+const genericWa=()=>waLink("Bonjour 👋 Je suis intéressée par vos pyjamas. Pouvez-vous me donner les prix et tailles disponibles ?");
+function toast(){}
+["heroWa","footWa"].forEach(id=>{const e=document.getElementById(id);if(e)e.href=genericWa();});
+$("#footIg").href=CONFIG.INSTAGRAM; $("#footFb").href=CONFIG.FACEBOOK; $("#footTk").href=CONFIG.TIKTOK;
+$("#year").textContent=new Date().getFullYear();
+
+let cart=JSON.parse(localStorage.getItem("patike_cart")||"[]");
+let favs=JSON.parse(localStorage.getItem("patike_favs")||"[]");
+let orders=JSON.parse(localStorage.getItem("patike_orders")||"[]");
+let activeCat="Overview", pvProduct=null, pvSize=null, pvQtyVal=1;
+const saveCart=()=>localStorage.setItem("patike_cart",JSON.stringify(cart));
+const saveFavs=()=>localStorage.setItem("patike_favs",JSON.stringify(favs));
+const saveOrders=()=>localStorage.setItem("patike_orders",JSON.stringify(orders));
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+$("#fWilaya").innerHTML='<option value="">— Choisir la wilaya —</option>'+WILAYAS.map((w,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")} - ${w[0]}</option>`).join("");
+function currentFee(){ if(!$("#fWilaya").value) return null; const w=WILAYAS[+$("#fWilaya").value]; return $("#fDeliveryType").value==="desk"?(w[2]??w[1]):w[1]; }
+function feeHintText(){ if(!$("#fWilaya").value) return t('fee_choose'); const w=WILAYAS[+$("#fWilaya").value]; return `🚚 ${w[0]} — ${$("#fDeliveryType").value==="desk"?"Stop Desk":"Domicile"} : ${fmt(currentFee())}`; }
+
+const cats=["Overview","Bestsellers",...new Set(PRODUCTS.map(p=>p.cat))];
+$("#cats").innerHTML=cats.map(c=>`<button class="${c==='Overview'?'active':''}" data-cat="${c}">${c}</button>`).join("");
+function setCat(c){ activeCat=c; document.querySelectorAll("#cats button").forEach(b=>b.classList.toggle("active",b.dataset.cat===c)); render(); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); }
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]"); if(b) setCat(b.dataset.cat);});
+document.querySelectorAll("[data-goto-cat]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); closeMega(); setCat(a.dataset.gotoCat); }));
+$("#search").addEventListener("input",render);
+
+function filtered(){
+  const q=$("#search").value.trim().toLowerCase();
+  return PRODUCTS.filter(p=>{
+    const okCat = activeCat==="Overview" ? true : activeCat==="Bestsellers" ? !!p.badge : p.cat===activeCat;
+    return okCat && (p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+  });
+}
+function render(){
+  const list=filtered();
+  $("#grid").innerHTML=list.length?list.map(p=>`
+    <article class="pcard rv in">
+      <div class="pcard-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:""}
+        <button class="fav ${favs.includes(p.id)?'active':''}" data-fav="${p.id}">${favs.includes(p.id)?'❤️':'🤍'}</button>
+      </div>
+      <div class="cat">${p.cat}</div>
+      <h3>${p.name}</h3>
+      <div class="meta">${p.sizes.join(" · ")}</div>
+      <div class="rowline">
+        ${p.price>0?`<span class="price">${fmt(p.price)}</span>`:`<span class="price-tbc">${t('price_req')}</span>`}
+        <span>
+          <button class="addbtn" data-add="${p.id}">${t('add_bag')}</button>
+          <button class="waquick" data-wa="${p.id}" title="WhatsApp">💬</button>
+        </span>
+      </div>
+    </article>`).join("")
+  : `<div class="empty">${t('no_models')}</div>`;
+}
+$("#grid").addEventListener("click",e=>{
+  const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),wa=e.target.closest("[data-wa]"),card=e.target.closest(".pcard");
+  if(fav){const id=+fav.dataset.fav; favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id]; saveFavs(); render(); return;}
+  if(add){openProduct(+add.dataset.add);return;}
+  if(wa){const p=prod(+wa.dataset.wa); window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${p.name}\n\nMerci de me confirmer le prix et la disponibilité.`),"_blank"); return;}
+  if(card){const b=card.querySelector("[data-add]"); if(b) openProduct(+b.dataset.add);}
+});
+
+function openProduct(id){
+  pvProduct=prod(id); pvQtyVal=1; pvSize=pvProduct.sizes.length===1?pvProduct.sizes[0]:null;
+  $("#pvImg").src=pvProduct.img; $("#pvImg").alt=pvProduct.name;
+  $("#pvName").textContent=pvProduct.name; $("#pvDesc").textContent=pvProduct.desc||"";
+  $("#pvTitle").textContent=pvProduct.name;
+  $("#pvPriceRow").innerHTML=pvProduct.price>0?`<span class="price" style="font-family:'Cormorant Garamond';font-size:1.4rem">${fmt(pvProduct.price)}</span>`:`<span class="price-tbc">${t('price_wa')}</span>`;
+  $("#pvQty").textContent=1;
+  $("#pvSizes").innerHTML=pvProduct.sizes.map(s=>`<button class="size ${s===pvSize?'sel':''}" data-size="${s}">${s}</button>`).join("");
+  openModal("#productModal");
+}
+$("#pvSizes").addEventListener("click",e=>{const b=e.target.closest(".size"); if(!b)return; document.querySelectorAll("#pvSizes .size").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pvSize=b.dataset.size;});
+$("#pvPlus").onclick=()=>{pvQtyVal=Math.min(10,pvQtyVal+1);$("#pvQty").textContent=pvQtyVal;};
+$("#pvMinus").onclick=()=>{pvQtyVal=Math.max(1,pvQtyVal-1);$("#pvQty").textContent=pvQtyVal;};
+function addToCart(id,size,qty){const f=cart.find(c=>c.id===id&&c.size===size); if(f)f.qty=Math.min(10,f.qty+qty); else cart.push({id,size,qty}); saveCart(); renderCart(); toast(t('added'));}
+$("#pvAdd").onclick=()=>{ if(pvProduct.sizes.length>1&&!pvSize){toast(t('choose_size'));return;} addToCart(pvProduct.id,pvSize,pvQtyVal); closeModals(); openCart(); };
+$("#pvWa").onclick=()=>{ if(pvProduct.sizes.length>1&&!pvSize){toast(t('choose_size'));return;} window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${pvProduct.name}\n📏 Taille : ${pvSize}\n🔢 Quantité : ${pvQtyVal}${pvProduct.price>0?`\n💰 Prix : ${fmt(pvProduct.price*pvQtyVal)}`:""}\n\nMerci de confirmer.`),"_blank"); };
+
+function subTotal(){return cart.reduce((s,c)=>s+prod(c.id).price*c.qty,0);}
+function hasUnpriced(){return cart.some(c=>prod(c.id).price===0);}
+function lineFmt(p,q){return p.price>0?fmt(p.price*qtySafe(p,q)):"Sur demande";}
+function qtySafe(p,q){return q;}
+function renderCart(){
+  const count=cart.reduce((s,c)=>s+c.qty,0), sub=subTotal();
+  document.querySelectorAll(".js-cart-count").forEach(el=>el.textContent=count);
+  $("#drawerCount").textContent=count?`(${count})`:"";
+  $("#cartItems").innerHTML=cart.length?cart.map((c,i)=>{const p=prod(c.id);return `
+    <div class="citem"><img src="${p.img}" alt="${p.name}">
+      <div class="citem-info"><h4>${p.name}</h4><div class="meta">${t('size_label')} ${c.size}${p.price>0?" · "+fmt(p.price):" · "+t('price_req')}</div>
+      <div class="qty"><button data-dec="${i}">−</button><span>${c.qty}</span><button data-inc="${i}">+</button></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>
+      <strong>${p.price>0?fmt(p.price*c.qty):"—"}</strong></div>`;}).join("")
+  : `<div class="cart-empty">${t('cart_empty')}</div>`;
+  $("#subTotal").textContent=hasUnpriced()?(sub>0?fmt(sub)+" + "+t('price_req_short'):t('on_request')):(cart.length?fmt(sub):"—");
+  $("#grandTotal").textContent=cart.length?(hasUnpriced()?t('according_wilaya')+" + "+t('price_req_short'):t('according_wilaya')):"—";
+  $("#drawerFoot").style.display=cart.length?"block":"none";
+}
+$("#cartItems").addEventListener("click",e=>{
+  const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+  if(inc)cart[+inc.dataset.inc].qty=Math.min(10,cart[+inc.dataset.inc].qty+1);
+  else if(dec){const i=+dec.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);}
+  else if(rm){cart.splice(+rm.dataset.rm,1);toast(t('removed'));}
+  else return; saveCart(); renderCart();
+});
+function openCart(){$("#drawer").classList.add("open");$("#overlay").classList.add("show");}
+function closeCart(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("show");}
+$("#cartBtn").onclick=openCart; $("#closeDrawer").onclick=closeCart; $("#overlay").onclick=closeCart;
+function openModal(s){$(s).classList.add("show");}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));}
+document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",()=>{closeModals();closeCart();}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModals();closeCart();closeMega();}});
+function summaryHTML(fee){
+  const sub=subTotal();
+  const lines=cart.map(c=>{const p=prod(c.id);return `<div class="row"><span>${p.name} <small style="color:var(--muted)">(${c.size} × ${c.qty})</small></span><span>${p.price>0?fmt(p.price*c.qty):t('on_request')}</span></div>`;}).join("");
+  if(fee===null) return lines+`<div class="row total"><span>${t('total')}</span><span>${t('according_wilaya')}</span></div>`;
+  return lines+`<div class="row"><span>${t('delivery')}</span><span>${fmt(fee)}</span></div><div class="row total"><span>${t('total')}</span><span>${hasUnpriced()?fmt(sub+fee)+" + "+t('price_req_short'):fmt(sub+fee)}</span></div>`;
+}
+function updateSummary(){$("#orderSummary").innerHTML="<strong>"+t('summary')+"</strong>"+summaryHTML(currentFee()); $("#feeHint").textContent=feeHintText();}
+$("#fWilaya").addEventListener("change",updateSummary);
+$("#fDeliveryType").addEventListener("change",updateSummary);
+function buildOrderMessage(o){
+  const items=o.items.map(i=>`• ${i.name} — Taille ${i.size} × ${i.qty}${i.price>0?" = "+fmt(i.price*i.qty):""}`).join("\n");
+  return `🛍️ *Nouvelle commande (site)*\n━━━━━━━━━━━━━━\n🔢 N° : ${o.no}\n\n👤 Nom : ${o.name}\n📱 Tél : ${o.phone}\n🏙️ Wilaya : ${o.wilaya}${o.district?" — "+o.district:""}\n📍 Adresse : ${o.address}\n🚚 Livraison : ${o.deliveryType} (${fmt(o.ship)})\n${o.notes?`📝 Notes : ${o.notes}\n`:""}\n🧾 *Articles :*\n${items}\n💰 *Total estimé : ${fmt(o.total)}*${o.unpriced?" + prix des articles à confirmer":""}\n━━━━━━━━━━━━━━\nMerci de confirmer ma commande ✅`;
+}
+$("#checkoutBtn").onclick=()=>{closeCart(); $("#checkoutForm").style.display="block"; $("#confirmBox").classList.remove("show"); updateSummary(); openModal("#checkoutModal");};
+$("#cartWaBtn").onclick=()=>{
+  if(!cart.length)return;
+  const o={no:"AY-"+Math.floor(100000+Math.random()*899999),items:cart.map(c=>{const p=prod(c.id);return{name:p.name,size:c.size,qty:c.qty,price:p.price};}),total:subTotal(),ship:0,unpriced:hasUnpriced(),name:"—",phone:"—",wilaya:"—",address:"—",deliveryType:"—",notes:""};
+  window.open(waLink(buildOrderMessage(o)),"_blank");
+};
+function markInvalid(id,bad){const f=$("#"+id).closest(".field"); if(f)f.classList.toggle("invalid",bad); return !bad;}
+$("#checkoutForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#fName").value.trim(),phone=$("#fPhone").value.trim().replace(/[\s-]/g,""),wi=$("#fWilaya").value,
+        district=$("#fDistrict").value.trim(),address=$("#fAddress").value.trim(),notes=$("#fNotes").value.trim();
+  let ok=true;
+  ok=markInvalid("fName",name.length<2)&&ok;
+  ok=markInvalid("fPhone",!/^(0|213)\d{8,9}$/.test(phone.replace("+","")))&&ok;
+  ok=markInvalid("fWilaya",wi==="")&&ok;
+  ok=markInvalid("fAddress",address.length<5)&&ok;
+  if(!ok){toast(t('err_fields'));return;}
+  if(!cart.length){toast(t('cart_empty'));return;}
+  const fee=currentFee(), typeName=$("#fDeliveryType").value==="desk"?"Stop Desk (bureau)":"Domicile";
+  const order={no:"AY-"+Math.floor(100000+Math.random()*899999),name,phone,wilaya:WILAYAS[+wi][0],district,address,notes,deliveryType:typeName,ship:fee,total:subTotal()+fee,unpriced:hasUnpriced(),
+    items:cart.map(c=>{const p=prod(c.id);return{name:p.name,size:c.size,qty:c.qty,price:p.price};}),date:new Date().toISOString(),status:"En attente de confirmation WhatsApp"};
+  orders.push(order); saveOrders();
+  $("#checkoutForm").style.display="none";
+  $("#orderNo").textContent=order.no;
+  $("#confirmText").textContent=t('confirm_thanks').replace('{name}',name.split(" ")[0]);
+  $("#confirmSummary").innerHTML="<strong>"+t('summary')+"</strong>"+summaryHTML(fee)+`<div class="row"><span>📍 ${order.wilaya} — ${order.address}</span></div>`;
+  const link=waLink(buildOrderMessage(order));
+  $("#confirmWa").href=link;
+  $("#confirmBox").classList.add("show");
+  window.open(link,"_blank");
+  cart=[]; saveCart(); renderCart();
+});
+$("#trackForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("#trackInput").value.trim().toUpperCase();
+  const box=$("#trackResult"); box.classList.add("show");
+  const o=orders.find(x=>x.no===v);
+  if(!v){box.innerHTML=t('track_enter');return;}
+  if(!o){box.innerHTML=`${t('track_notfound').replace('{v}',`<b dir="ltr">${v}</b>`)}<br><a class="btn btn-wa" style="margin-top:.7rem;padding:.5rem 1.2rem" href="${genericWa()}" target="_blank">${t('track_ask')}</a>`;return;}
+  box.innerHTML=`🔢 <b dir="ltr">${o.no}</b><span class="status">${o.status}</span><div style="margin-top:.5rem">👤 ${o.name} • 📱 ${o.phone} • 🏙️ ${o.wilaya}<br>🧾 ${o.items.length} ${t('articles')} — ${t('delivery')} : <b>${fmt(o.ship)}</b> · ${t('cod_short')}</div><a class="btn btn-wa" style="margin-top:.8rem;padding:.5rem 1.2rem" href="${waLink(`Bonjour 👋 Je me renseigne sur ma commande ${o.no}. Quel est son statut ?`)}" target="_blank">${t('track_ask')}</a>`;
+});
+$("#trackOpen").onclick=()=>document.getElementById("track").scrollIntoView({behavior:"smooth"});
+
+/* ===== i18n : FR / EN / AR ===== */
+const I18N={
+fr:{languages:"Langues",hero_h1:"Pyjamas Femme<br><em>Élégance &amp; Raffinement</em>",hero_p:"🌸 Des modèles chics pour votre confort<br>🎀 Qualité • Style • Prix doux<br>🚚 Livraison disponible 58 wilayas<br>📩 Commandez en message privé",shop_now:"Découvrir la collection",whatsapp:"WhatsApp",start_scroll:"Start to scroll",night_p:"Des modèles chics pour votre confort<br>Qualité • Style • Prix doux<br>Paiement à la livraison — 58 wilayas",new_collection:"Nouvelle collection",search_ph:"Rechercher un modèle…",track_btn:"Suivi de commande",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>pensés avec amour",about_p1:"✨ Bienvenue chez nous ✨ Boutique indépendante à Alger Centre. Des pyjamas d'hiver chauds et raffinés — polaire, velours et modèles Primark &amp; Disney — sélectionnés pour votre confort, importés avec soin.",about_p2:"Commandez en message privé ou via WhatsApp : confirmez votre commande, recevez-la à domicile ou au bureau, et payez uniquement à la livraison.",stat_wilayas:"Wilayas",stat_cod:"Paiement à la livraison",stat_fast:"Livraison rapide",track_p:"Entrez le numéro reçu lors de la confirmation (ex : AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Tous les jours : 9:00 – 21:00",cart_title:"Panier",subtotal:"Sous-total",delivery:"Livraison",total:"Total",checkout_now:"Passer la commande",cart_wa:"💬 Commander via WhatsApp",size_label:"Taille",qty_label:"Quantité",add_cart:"Ajouter au panier",order_now:"Commander",confirm_order:"Confirmer la commande",full_name:"Nom complet *",name_ph:"Nom et prénom",phone_label:"Téléphone (WhatsApp) *",choose_wilaya:"— Choisir la wilaya —",opt_home:"À domicile (Domicile)",opt_desk:"Au bureau (Stop Desk)",district_label:"Commune / Quartier",district_ph:"Commune…",pay_label:"Paiement",opt_cod:"Paiement à la livraison 💵",address_label:"Adresse complète *",address_ph:"Rue, n°, repère…",notes_label:"Notes (optionnel)",notes_ph:"Toute information utile…",confirm_wa_btn:"✓ Confirmer via WhatsApp",checkout_note:"Votre commande sera envoyée par WhatsApp — il ne restera qu'à appuyer sur Envoyer.",thanks_title:"Merci ! Commande créée 🎉",confirm_wa_short:"💬 Confirmer sur WhatsApp",continue_shopping:"Continuer mes achats",summary:"Récapitulatif :",err_name:"Veuillez entrer le nom",err_phone:"Numéro algérien invalide",err_wilaya:"Choisissez la wilaya",err_address:"Veuillez entrer l'adresse",err_fields:"⚠️ Vérifiez les champs en rouge",cart_empty:"Votre panier est vide",according_wilaya:"Selon wilaya",on_request:"Sur demande",price_req:"Prix sur demande 💬",price_req_short:"prix",price_wa:"💬 Prix confirmé sur WhatsApp",add_bag:"Add to bag +",no_models:"Aucun modèle trouvé",added:"🛍️ Ajouté au panier",removed:"Retiré du panier",choose_size:"⚠️ Choisissez la taille",remove:"Retirer",fee_choose:"Choisissez la wilaya pour le tarif",confirm_thanks:"Merci {name} ! Dernière étape : envoyez la commande sur WhatsApp pour la confirmer.",track_enter:"⚠️ Entrez le numéro de commande",track_notfound:"Commande {v} introuvable sur cet appareil.",track_ask:"💬 Demander sur WhatsApp",articles:"article(s)",cod_short:"Paiement à la livraison",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Langue : Français"},
+en:{languages:"Languages",hero_h1:"Women's Pyjamas<br><em>Elegance &amp; Refinement</em>",hero_p:"🌸 Chic models for your comfort<br>🎀 Quality • Style • Soft prices<br>🚚 Delivery to 58 wilayas<br>📩 Order by private message",shop_now:"Shop the collection",whatsapp:"WhatsApp",start_scroll:"Start to scroll",night_p:"Chic models for your comfort<br>Quality • Style • Soft prices<br>Cash on delivery — 58 wilayas",new_collection:"New collection",search_ph:"Search a model…",track_btn:"Order tracking",foot_about:"About us",about_h:"Pyjamas &amp; lingerie,<br>made with love",about_p1:"✨ Welcome to our boutique ✨ Independent shop in Alger Centre. Warm, refined winter pyjamas — fleece, velvet and Primark &amp; Disney models — carefully selected for your comfort.",about_p2:"Order by private message or WhatsApp: confirm your order, receive it at home or at the office, and pay only on delivery.",stat_wilayas:"Wilayas",stat_cod:"Cash on delivery",stat_fast:"Fast delivery",track_p:"Enter the number received at confirmation (e.g. AY-123456)",track_go:"Track",foot_shop:"Boutique",foot_contact:"Contact",foot_social:"Social",hours:"🕐 Every day: 9:00 – 21:00",cart_title:"Cart",subtotal:"Subtotal",delivery:"Delivery",total:"Total",checkout_now:"Checkout",cart_wa:"💬 Order via WhatsApp",size_label:"Size",qty_label:"Quantity",add_cart:"Add to cart",order_now:"Order now",confirm_order:"Confirm order",full_name:"Full name *",name_ph:"First and last name",phone_label:"Phone (WhatsApp) *",choose_wilaya:"— Choose wilaya —",opt_home:"Home delivery (Domicile)",opt_desk:"Office pickup (Stop Desk)",district_label:"Commune / District",district_ph:"Commune…",pay_label:"Payment",opt_cod:"Cash on delivery 💵",address_label:"Full address *",address_ph:"Street, No., landmark…",notes_label:"Notes (optional)",notes_ph:"Any useful information…",confirm_wa_btn:"✓ Confirm via WhatsApp",checkout_note:"Your order will be sent via WhatsApp — just press Send.",thanks_title:"Thank you! Order created 🎉",confirm_wa_short:"💬 Confirm on WhatsApp",continue_shopping:"Continue shopping",summary:"Summary:",err_name:"Please enter your name",err_phone:"Invalid Algerian number",err_wilaya:"Choose your wilaya",err_address:"Please enter the address",err_fields:"⚠️ Check the highlighted fields",cart_empty:"Your cart is empty",according_wilaya:"By wilaya",on_request:"On request",price_req:"Price on request 💬",price_req_short:"price",price_wa:"💬 Price confirmed on WhatsApp",add_bag:"Add to bag +",no_models:"No models found",added:"🛍️ Added to cart",removed:"Removed from cart",choose_size:"⚠️ Choose a size",remove:"Remove",fee_choose:"Choose a wilaya to see the fee",confirm_thanks:"Thank you {name}! Last step: send the order on WhatsApp to confirm.",track_enter:"⚠️ Enter the order number",track_notfound:"Order {v} not found on this device.",track_ask:"💬 Ask on WhatsApp",articles:"item(s)",cod_short:"Cash on delivery",cat_overview:"Overview",cat_best:"Bestsellers",lang_msg:"✓ Language: English"},
+ar:{languages:"اللغات",hero_h1:"بيجامات نسائية<br><em>أناقة ورقي</em>",hero_p:"🌸 موديلات أنيقة لراحتك<br>🎀 جودة • ستايل • أسعار مناسبة<br>🚚 التوصيل متوفر لـ58 ولاية<br>📩 اطلب عبر الرسائل الخاصة",shop_now:"اكتشفي التشكيلة",whatsapp:"واتساب",start_scroll:"مرّري للأسفل",night_p:"موديلات أنيقة لراحتك<br>جودة • ستايل • أسعار مناسبة<br>الدفع عند الاستلام — 58 ولاية",new_collection:"تشكيلة جديدة",search_ph:"ابحث عن موديل…",track_btn:"تتبع الطلب",foot_about:"من نحن",about_h:"بيجامات ولانجري<br>بكل حب",about_p1:"✨ مرحباً بكم عندنا ✨ بوتيك مستقل في الجزائر الوسطى. بيجامات شتوية دافئة وراقية — بولير، مخمل وموديلات Primark &amp; Disney — مختارة بعناية لراحتك.",about_p2:"اطلب عبر الرسائل الخاصة أو واتساب: أكّد طلبك، استلمه في البيت أو المكتب، وادفع فقط عند الاستلام.",stat_wilayas:"ولاية",stat_cod:"الدفع عند الاستلام",stat_fast:"توصيل سريع",track_p:"أدخل رقم الطلب الذي ظهر عند التأكيد (مثال: AY-123456)",track_go:"تتبع",foot_shop:"البوتيك",foot_contact:"تواصل معنا",foot_social:"تابعنا",hours:"🕐 كل يوم: 9:00 – 21:00",cart_title:"السلة",subtotal:"المجموع الفرعي",delivery:"التوصيل",total:"المجموع",checkout_now:"إتمام الطلب",cart_wa:"💬 اطلب عبر واتساب",size_label:"المقاس",qty_label:"الكمية",add_cart:"أضف إلى السلة",order_now:"اطلب الآن",confirm_order:"تأكيد الطلب",full_name:"الاسم الكامل *",name_ph:"الاسم واللقب",phone_label:"رقم الهاتف (واتساب) *",choose_wilaya:"— اختر الولاية —",opt_home:"للباب (Domicile)",opt_desk:"للمكتب (Stop Desk)",district_label:"البلدية / المنطقة",district_ph:"البلدية…",pay_label:"الدفع",opt_cod:"الدفع عند الاستلام 💵",address_label:"العنوان الكامل *",address_ph:"الشارع، رقم المنزل، علامة مميزة…",notes_label:"ملاحظات (اختياري)",notes_ph:"أي معلومة إضافية…",confirm_wa_btn:"✓ تأكيد عبر واتساب",checkout_note:"سيُرسل طلبك عبر واتساب — ما عليك سوى الضغط على إرسال.",thanks_title:"شكراً! تم إنشاء طلبك 🎉",confirm_wa_short:"💬 تأكيد عبر واتساب",continue_shopping:"متابعة التسوق",summary:"ملخص الطلب:",err_name:"المرجو إدخال الاسم",err_phone:"رقم هاتف جزائري غير صحيح",err_wilaya:"المرجو اختيار الولاية",err_address:"المرجو إدخال العنوان",err_fields:"⚠️ صحح الحقول المحددة بالأحمر",cart_empty:"سلتك فارغة",according_wilaya:"حسب الولاية",on_request:"عند التأكيد",price_req:"السعر عند التأكيد 💬",price_req_short:"السعر",price_wa:"💬 السعر يُؤكَّد عبر واتساب",add_bag:"أضف للسلة +",no_models:"لا توجد منتجات مطابقة",added:"🛍️ أُضيف إلى السلة",removed:"تم الحذف من السلة",choose_size:"⚠️ اختر المقاس أولاً",remove:"حذف",fee_choose:"اختر الولاية لمعرفة سعر التوصيل",confirm_thanks:"شكراً {name}! الخطوة الأخيرة: أرسل طلبك عبر واتساب لتأكيده.",track_enter:"⚠️ أدخل رقم الطلب أولاً",track_notfound:"الطلب {v} غير موجود على هذا الجهاز.",track_ask:"💬 اسأل عبر واتساب",articles:"منتج",cod_short:"الدفع عند الاستلام",cat_overview:"الكل",cat_best:"الأكثر مبيعاً",lang_msg:"✓ اللغة: العربية"}
+};
+const CAT_LABELS={
+  "بولير شتوي":{fr:"Polaires",en:"Fleece",ar:"بولير شتوي"},
+  "مخمل وقاطيفة":{fr:"Velours",en:"Velvet",ar:"مخمل وقاطيفة"},
+  "Primark & Disney":{fr:"Primark & Disney",en:"Primark & Disney",ar:"Primark & Disney"},
+  "Hoodies & Onesies":{fr:"Hoodies",en:"Hoodies",ar:"Hoodies & Onesies"}
+};
+let LANG="fr"; try{ LANG=localStorage.getItem('patike_lang')||'fr'; }catch(e){}
+if(!I18N[LANG]) LANG="fr";
+function t(k){ return (I18N[LANG]&&I18N[LANG][k])||I18N.fr[k]||k; }
+function catLabel(c){ if(c==="Overview")return t('cat_overview'); if(c==="Bestsellers")return t('cat_best'); const m=CAT_LABELS[c]; return m?(m[LANG]||m.fr):c; }
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML=t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
+  const fo=document.querySelector('#fWilaya option[value=""]'); if(fo) fo.textContent=t('choose_wilaya');
+  const lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG.toUpperCase();
+  document.querySelectorAll('[data-setlang]').forEach(b=>b.classList.toggle('sel',b.dataset.setlang===LANG));
+  document.querySelectorAll('#cats button').forEach(b=>{ b.textContent=catLabel(b.dataset.cat); });
+  render(); renderCart(); updateSummary();
+  if(typeof showSlide==="function") showSlide(scIdx,true);
+}
+function setLang(l){ LANG=l; try{localStorage.setItem('patike_lang',l);}catch(e){} applyLang(); toast(t('lang_msg')); }
+document.getElementById('langBtn').addEventListener('click',()=>{ const order=['fr','en','ar']; setLang(order[(order.indexOf(LANG)+1)%3]); });
+document.querySelectorAll('[data-setlang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setlang)));
+
+/* Menu */
+function closeMega(){$("#mega").classList.remove("open");}
+$("#menuBtn").onclick=()=>$("#mega").classList.add("open");
+$("#menuClose").onclick=closeMega;
+document.querySelectorAll(".mega nav a").forEach(a=>a.addEventListener("click",closeMega));
+
+/* Theme (dark mode) */
+(function(){
+  var btn=document.getElementById('themeToggle');
+  function sync(){ btn.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'; }
+  sync();
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('patike_theme',next);}catch(e){}
+    sync(); toast(next==='dark'?(LANG==='ar'?'🌙 تم تفعيل الوضع الليلي':LANG==='en'?'🌙 Dark mode on':'🌙 Mode nuit activé'):(LANG==='ar'?'☀️ تم تفعيل الوضع النهاري':LANG==='en'?'☀️ Light mode on':'☀️ Mode jour activé'));
+  });
+})();
+
+/* Preloader */
+window.addEventListener('load',()=>setTimeout(()=>{const p=$("#preloader"); p.classList.add("done"); setTimeout(()=>p.remove(),1100);},1300));
+setTimeout(()=>{const p=$("#preloader"); if(p){p.classList.add("done"); setTimeout(()=>p.remove(),1100);}},4500);
+
+/* Scroll effects inside frame */
+const scroller=$("#scroller");
+const pill=$("#pill");
+const darkSet=new Set();
+const darkObs=new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting) darkSet.add(en.target); else darkSet.delete(en.target); });
+  pill.classList.toggle("dark-mode", darkSet.size>0);
+},{root:scroller,threshold:.2});
+document.querySelectorAll("[data-dark='1']").forEach(s=>darkObs.observe(s));
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){en.target.classList.add("in"); rvObs.unobserve(en.target);} }),{root:scroller,threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>rvObs.observe(el));
+
+/* Stars canvas */
+(function(){
+  const cv=$("#stars"), ctx=cv.getContext("2d"); let stars=[], running=false, W=0,H=0;
+  function resize(){ const r=cv.parentElement.getBoundingClientRect(); W=cv.width=r.width; H=cv.height=r.height;
+    stars=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*Math.PI*2,s:.008+Math.random()*.02})); }
+  function draw(){ if(!running) return; ctx.clearRect(0,0,W,H);
+    for(const st of stars){ st.p+=st.s; const a=.35+.55*Math.abs(Math.sin(st.p)); ctx.globalAlpha=a; ctx.fillStyle="#dfe8ff"; ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,7); ctx.fill(); }
+    ctx.globalAlpha=1; requestAnimationFrame(draw); }
+  resize(); window.addEventListener("resize",resize);
+  new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting&&!running){running=true;draw();} if(!en.isIntersecting) running=false; });},{root:scroller,threshold:.1}).observe(cv.parentElement);
+})();
+
+/* ===== Rotating featured products (like Patike hero) ===== */
+const FEATURED=[{id:1,c:"#3d0f1e"},{id:2,c:"#14273f"},{id:5,c:"#35204d"},{id:9,c:"#3a2f08"},{id:10,c:"#3d1830"},{id:7,c:"#2b1540"}];
+let scIdx=0, scTimer=null, scVisible=false;
+const scDotsBox=$("#scDots");
+FEATURED.forEach((f,i)=>{ const b=document.createElement("button"); b.className="sc-dot"; b.setAttribute("aria-label","Produit "+(i+1)); b.addEventListener("click",()=>{showSlide(i); restartAuto();}); scDotsBox.appendChild(b); });
+function showSlide(i,instant){
+  scIdx=(i+FEATURED.length)%FEATURED.length;
+  const f=FEATURED[scIdx], p=prod(f.id);
+  const img=$("#scImg");
+  const apply=()=>{
+    img.src=p.img; img.alt=p.name;
+    $("#scName").textContent=p.name;
+    $("#scMeta").textContent=p.cat+" · "+p.sizes.join(" / ");
+    $("#scAdd").textContent=t('add_bag');
+    document.getElementById("nightSec").style.backgroundColor=f.c;
+    [...scDotsBox.children].forEach((d,k)=>d.classList.toggle("sel",k===scIdx));
+    img.classList.remove("sc-fade");
+  };
+  if(instant){ apply(); }
+  else{ img.classList.add("sc-fade"); setTimeout(apply,280); }
+}
+function startAuto(){ if(scTimer) return; scTimer=setInterval(()=>showSlide(scIdx+1),3500); }
+function stopAuto(){ clearInterval(scTimer); scTimer=null; }
+function restartAuto(){ if(scVisible){ stopAuto(); startAuto(); } }
+$("#scNext").addEventListener("click",()=>{ showSlide(scIdx+1); restartAuto(); });
+$("#scPrev").addEventListener("click",()=>{ showSlide(scIdx-1); restartAuto(); });
+$("#scAdd").addEventListener("click",()=>openProduct(FEATURED[scIdx].id));
+$("#scWa").addEventListener("click",()=>{ const p=prod(FEATURED[scIdx].id); window.open(waLink(`Bonjour 👋 Je veux commander :\n\n👗 ${p.name}\n\nMerci de me confirmer le prix et la disponibilité.`),"_blank"); });
+new IntersectionObserver(es=>{ es.forEach(en=>{ scVisible=en.isIntersecting; if(scVisible) startAuto(); else stopAuto(); }); },{root:scroller,threshold:.25}).observe(document.getElementById("nightSec"));
+showSlide(0,true);
+
+applyLang();
+</script>
+</body>
+</html>

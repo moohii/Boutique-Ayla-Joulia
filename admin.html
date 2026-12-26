@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المنتجات — Ayla &amp; Joulia</title>
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33141f;--pink:#c2436b;--pink-dark:#a02c52;--cream:#fff8f5;--line:#f0d7e0;--muted:#8a6b76;--green:#1da851;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,94%);margin:auto;padding:1.4rem 0 4rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:20px;padding:.9rem 1.2rem;position:sticky;top:10px;z-index:20;box-shadow:0 10px 30px rgba(51,20,31,.07)}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{height:54px;background:#fff}
+.brand h1{font-size:1.25rem;font-weight:900;line-height:1.3}
+.brand small{color:var(--muted);font-weight:700;font-size:.8rem}
+.top-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{border:none;border-radius:999px;padding:.65rem 1.3rem;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem}
+.btn-pink{background:var(--pink);color:#fff}.btn-pink:hover{background:var(--pink-dark)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-green{background:var(--green);color:#fff}
+.steps{margin-top:1rem;background:#fff;border:1px dashed var(--pink);border-radius:16px;padding:1rem 1.3rem;font-size:.92rem}
+.steps b{color:var(--pink-dark)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem;margin-top:1.2rem;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem}
+.card h2{font-size:1.2rem;font-weight:900;margin-bottom:1rem}
+.field{margin-bottom:.95rem}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.3rem}
+.field input,.field select,.field textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-weight:600;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sizes-preset{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem}
+.sizes-preset button{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:.25rem .8rem;font-weight:800;font-size:.82rem}
+.drop{border:2px dashed var(--pink);border-radius:16px;padding:1.2rem;text-align:center;color:var(--pink-dark);font-weight:800;cursor:pointer;background:#fff5f8}
+.drop:hover{background:#ffeef4}
+.preview-box{position:sticky;top:110px}
+.pv-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.pv-card .imgw{position:relative;height:300px;background:#f3ece7}
+.pv-card img{width:100%;height:100%;object-fit:cover}
+.pv-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .7rem;border-radius:999px}
+.pv-body{padding:1rem 1.1rem}
+.pv-cat{font-size:.72rem;color:var(--pink-dark);font-weight:800}
+.pv-name{font-weight:900;font-size:1.05rem;line-height:1.5}
+.pv-price{color:var(--pink-dark);font-weight:900;margin-top:.3rem}
+.pv-price .old{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:.85rem;margin-inline-start:.5rem}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.6rem 0 1rem}
+.list-head h2{font-size:1.25rem;font-weight:900}
+.list-head input{padding:.65rem 1rem;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-weight:600;min-width:220px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.pitem{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pitem img{width:100%;height:170px;object-fit:cover;background:#f3ece7}
+.pitem .b{padding:.8rem 1rem}
+.pitem h4{font-size:.95rem;line-height:1.5;font-weight:800}
+.pitem .m{font-size:.78rem;color:var(--muted);font-weight:700}
+.pitem .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.pitem .acts button{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:.3rem .75rem;font-size:.78rem;font-weight:800}
+.pitem .acts .del{color:var(--red);border-color:#f3c6c0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:.85rem 1.6rem;border-radius:999px;font-weight:800;z-index:50;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.preview-box{position:static}.row2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <img src="images/logo.png" alt="Ayla & Joulia">
+      <div>
+        <h1>لوحة تحكم المنتجات 🛍️</h1>
+        <small id="countLabel">عدد المنتجات: 0</small>
+      </div>
+    </div>
+    <div class="top-btns">
+      <a class="btn btn-line" href="index.html" target="_blank">🌐 فتح الموقع</a>
+      <button class="btn btn-line" id="importBtn" type="button">⬆ استيراد JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="btn btn-line" id="backupBtn" type="button">⬇ نسخة احتياطية JSON</button>
+      <button class="btn btn-pink" id="saveBtn" type="button">💾 حفظ في products.js</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <b>كيف تضيف منتجاً جديداً؟</b><br>
+    ① املأ الخانات على اليسار (الاسم، السعر، المقاسات، والصورة) ثم اضغط <b>«حفظ المنتج»</b>.<br>
+    ② اضغط <b>«حفظ في products.js»</b> أعلاه — سيُطلب منك مكان الحفظ (في متصفح Chrome) أو سيُنزَّل الملف.<br>
+    ③ <b>استبدل</b> ملف <b>products.js</b> القديم بالملف الجديد بنفس المجلد. انتهى! سيظهر المنتج في الموقع فوراً 🎉
+  </div>
+
+  <div class="layout">
+    <form class="card" id="pform">
+      <h2 id="formTitle">➕ إضافة منتج جديد</h2>
+
+      <div class="field">
+        <label>اسم المنتج *</label>
+        <input id="fName" placeholder="مثال: Pyjama Polaire Stitch — بيجاما ستيتش">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>التصنيف</label>
+          <input id="fCat" list="catList" placeholder="اختر أو اكتب تصنيفاً">
+          <datalist id="catList">
+            <option value="بولير شتوي"></option>
+            <option value="مخمل وقاطيفة"></option>
+            <option value="Primark & Disney"></option>
+            <option value="Hoodies & Onesies"></option>
+            <option value="أطفال"></option>
+            <option value="إكسسوارات"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label>التقييم (نجوم)</label>
+          <select id="fRating">
+            <option value="5">★★★★★ 5</option>
+            <option value="4">★★★★ 4</option>
+            <option value="3">★★★ 3</option>
+            <option value="2">★★ 2</option>
+            <option value="1">★ 1</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>السعر (دج) — اتركه 0 ليظهر «السعر عند التأكيد»</label>
+          <input id="fPrice" type="number" min="0" step="any" placeholder="مثال: 2400">
+        </div>
+        <div class="field">
+          <label>السعر قبل التخفيض (اختياري)</label>
+          <input id="fOld" type="number" min="0" step="any" placeholder="مثال: 3000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>شارة مميزة (اختياري)</label>
+        <input id="fBadge" placeholder="مثال: Nouvel arrivage / الأكثر مبيعاً / Stitch">
+      </div>
+
+      <div class="field">
+        <label>المقاسات (افصل بينها بفاصلة)</label>
+        <input id="fSizes" placeholder="S, M, L, XL">
+        <div class="sizes-preset">
+          <button type="button" data-addsize="XS">+ XS</button>
+          <button type="button" data-addsize="S">+ S</button>
+          <button type="button" data-addsize="M">+ M</button>
+          <button type="button" data-addsize="L">+ L</button>
+          <button type="button" data-addsize="XL">+ XL</button>
+          <button type="button" data-addsize="XXL">+ XXL</button>
+          <button type="button" data-addsize="Standard">+ Standard</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>صورة المنتج *</label>
+        <div class="drop" id="drop">📸 اضغط لاختيار صورة من جهازك<br><small style="font-weight:600;color:var(--muted)">أو اسحبها وأفلتها هنا — ستُضغط تلقائياً</small></div>
+        <input type="file" id="fFile" accept="image/*" hidden>
+        <input id="fImgUrl" placeholder="...أو الصق رابط صورة https://" dir="ltr" style="text-align:left;margin-top:.6rem">
+      </div>
+
+      <div class="field">
+        <label>وصف المنتج</label>
+        <textarea id="fDesc" rows="4" placeholder="اكتب وصفاً جميلاً: الخامة، الدفء، الألوان، تفاصيل الموديل…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-pink" type="submit" id="saveProductBtn">💾 حفظ المنتج في القائمة</button>
+        <button class="btn btn-line" type="button" id="resetFormBtn">✨ منتج جديد فارغ</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.7rem">ملاحظة: «حفظ المنتج» يضيفه للقائمة هنا فقط — الخطوة الأخيرة دائماً زر <b>«حفظ في products.js»</b> أعلى الصفحة ثم استبدال الملف.</p>
+    </form>
+
+    <div class="card preview-box">
+      <h2>👀 معاينة حية</h2>
+      <div class="pv-card">
+        <div class="imgw">
+          <img id="pvImg" alt="">
+          <span class="pv-badge" id="pvBadge" style="display:none"></span>
+        </div>
+        <div class="pv-body">
+          <div class="pv-cat" id="pvCat"></div>
+          <div class="pv-name" id="pvName">اسم المنتج</div>
+          <div class="pv-price" id="pvPrice">السعر عند التأكيد 💬</div>
+        </div>
+      </div>
+      <button class="btn btn-line" id="resetAllBtn" type="button" style="margin-top:1rem;width:100%;justify-content:center">↺ استرجاع القائمة الأصلية من products.js</button>
+    </div>
+  </div>
+
+  <div class="list-head">
+    <h2>📋 منتجاتي الحالية</h2>
+    <input id="listSearch" type="search" placeholder="🔍 ابحث في المنتجات…">
+  </div>
+  <div class="plist" id="plist"></div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+let list=[];
+try{
+  const draft=localStorage.getItem('aj_admin_draft');
+  list = draft ? JSON.parse(draft) : clone(PRODUCTS||[]);
+}catch(e){ list=clone(PRODUCTS||[]); }
+if(!Array.isArray(list)) list=clone(PRODUCTS||[]);
+let editIdx=-1, currentImg="";
+function saveDraft(){ try{localStorage.setItem('aj_admin_draft',JSON.stringify(list));}catch(e){} }
+function fmtPrice(p){ return p.price>0 ? (p.price.toLocaleString('fr-DZ')+' دج')+(p.old?` <span class="old">${p.old.toLocaleString('fr-DZ')} دج</span>`:'') : 'السعر عند التأكيد 💬'; }
+
+function renderList(){
+  const q=$('listSearch').value.trim().toLowerCase();
+  $('countLabel').textContent='عدد المنتجات: '+list.length+(editIdx>=0?' — تعديل: '+(list[editIdx]?.name||''):'');
+  $('plist').innerHTML=list.map((p,i)=>{
+    if(q && !(p.name.toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q))) return '';
+    return `<div class="pitem">
+      <img src="${p.img||''}" alt="" onerror="this.style.opacity=.3">
+      <div class="b">
+        <h4>${p.name}</h4>
+        <div class="m">${p.cat||''} • ${p.price>0?p.price.toLocaleString('fr-DZ')+' دج':'بدون سعر'} • ${(p.sizes||[]).join(', ')}</div>
+        <div class="acts">
+          <button data-edit="${i}">✏️ تعديل</button>
+          <button data-dup="${i}">⧉ تكرار</button>
+          <button data-up="${i}" ${i===0?'disabled style="opacity:.4"':''}>↑</button>
+          <button data-down="${i}" ${i===list.length-1?'disabled style="opacity:.4"':''}>↓</button>
+          <button class="del" data-del="${i}">🗑 حذف</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<p style="color:var(--muted);font-weight:700">لا توجد منتجات مطابقة</p>';
+}
+$('listSearch').addEventListener('input',renderList);
+
+function updatePreview(){
+  const img=currentImg||$('fImgUrl').value.trim();
+  $('pvImg').src=img||'';
+  $('pvName').textContent=$('fName').value||'اسم المنتج';
+  $('pvCat').textContent=$('fCat').value||'التصنيف';
+  const price=parseFloat($('fPrice').value)||0, old=parseFloat($('fOld').value)||0;
+  $('pvPrice').innerHTML=fmtPrice({price,old});
+  const b=$('fBadge').value.trim();
+  $('pvBadge').style.display=b?'block':'none'; $('pvBadge').textContent=b;
+}
+['fName','fCat','fPrice','fOld','fBadge','fImgUrl'].forEach(id=>$(id).addEventListener('input',updatePreview));
+
+document.querySelectorAll('[data-addsize]').forEach(b=>b.addEventListener('click',()=>{
+  const cur=$('fSizes').value.trim(); const add=b.dataset.addsize;
+  const parts=cur?cur.split(',').map(s=>s.trim()).filter(Boolean):[];
+  if(!parts.includes(add)) parts.push(add);
+  $('fSizes').value=parts.join(', ');
+}));
+
+function compressImage(file,cb){
+  const url=URL.createObjectURL(file); const img=new Image();
+  img.onload=()=>{
+    const max=1000; let w=img.width,h=img.height;
+    if(Math.max(w,h)>max){ const r=max/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    cb(cv.toDataURL('image/jpeg',0.82));
+  };
+  img.src=url;
+}
+$('drop').addEventListener('click',()=>$('fFile').click());
+$('fFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; compressImage(f,d=>{ currentImg=d; $('fImgUrl').value=''; updatePreview(); toast('📸 تم تحميل الصورة بنجاح'); }); });
+$('drop').addEventListener('dragover',e=>{e.preventDefault();});
+$('drop').addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) compressImage(f,d=>{ currentImg=d; $('fImgUrl').value=''; updatePreview(); toast('📸 تم تحميل الصورة بنجاح'); }); });
+$('fImgUrl').addEventListener('input',()=>{ currentImg=''; });
+
+function fillForm(p){
+  $('fName').value=p.name||''; $('fCat').value=p.cat||''; $('fPrice').value=p.price||''; $('fOld').value=p.old||'';
+  $('fBadge').value=p.badge||''; $('fRating').value=String(p.rating||5); $('fSizes').value=(p.sizes||[]).join(', ');
+  $('fDesc').value=p.desc||'';
+  if(p.img && p.img.startsWith('data:')){ currentImg=p.img; $('fImgUrl').value=''; }
+  else { currentImg=''; $('fImgUrl').value=p.img||''; }
+  updatePreview();
+}
+function resetForm(){ editIdx=-1; $('formTitle').textContent='➕ إضافة منتج جديد'; $('pform').reset(); currentImg=''; updatePreview(); renderList(); }
+$('resetFormBtn').addEventListener('click',resetForm);
+
+$('pform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fName').value.trim();
+  const img=currentImg||$('fImgUrl').value.trim();
+  if(!name){ toast('⚠️ اكتب اسم المنتج'); $('fName').focus(); return; }
+  if(!img){ toast('⚠️ أضف صورة المنتج (ارفع صورة أو الصق رابطاً)'); return; }
+  const sizes=$('fSizes').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const item={
+    id: editIdx>=0 ? list[editIdx].id : (Math.max(0,...list.map(p=>p.id||0))+1),
+    name, cat:$('fCat').value.trim()||'بولير شتوي',
+    price:parseFloat($('fPrice').value)||0,
+    rating:parseInt($('fRating').value)||5,
+    sizes: sizes.length?sizes:['Standard'],
+    badge:$('fBadge').value.trim()||undefined,
+    img, desc:$('fDesc').value.trim()
+  };
+  const old=parseFloat($('fOld').value)||0; if(old>0) item.old=old;
+  if(editIdx>=0){ list[editIdx]=item; toast('✅ تم تحديث المنتج في القائمة'); }
+  else { list.push(item); toast('✅ تمت إضافة المنتج في القائمة'); }
+  saveDraft(); resetForm();
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+});
+
+$('plist').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]'),dup=e.target.closest('[data-dup]'),up=e.target.closest('[data-up]'),dn=e.target.closest('[data-down]');
+  if(ed){ editIdx=+ed.dataset.edit; fillForm(list[editIdx]); $('formTitle').textContent='✏️ تعديل: '+list[editIdx].name; renderList(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else if(del){ const i=+del.dataset.del; if(confirm('حذف «'+list[i].name+'» نهائياً من القائمة؟')){ list.splice(i,1); if(editIdx===i) resetForm(); saveDraft(); renderList(); toast('🗑 تم الحذف'); } }
+  else if(dup){ const i=+dup.dataset.dup; const c=clone(list[i]); c.id=Math.max(0,...list.map(p=>p.id||0))+1; c.name=c.name+' (نسخة)'; list.splice(i+1,0,c); saveDraft(); renderList(); toast('⧉ تم تكرار المنتج'); }
+  else if(up){ const i=+up.dataset.up; if(i>0){ [list[i-1],list[i]]=[list[i],list[i-1]]; saveDraft(); renderList(); } }
+  else if(dn){ const i=+dn.dataset.down; if(i<list.length-1){ [list[i+1],list[i]]=[list[i],list[i+1]]; saveDraft(); renderList(); } }
+});
+
+function buildFile(){
+  return "// ============================================================\n//  قائمة المنتجات — تُدار من لوحة التحكم admin.html\n//  لا تحذف هذا الملف. للتعديل: افتح admin.html وأضف منتجاتك ثم احفظ.\n// ============================================================\nconst PRODUCTS = "+JSON.stringify(list,null,2)+";\n";
+}
+function downloadBlob(blob,name){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('saveBtn').addEventListener('click',async()=>{
+  const content=buildFile();
+  if(window.showSaveFilePicker){
+    try{
+      const handle=await window.showSaveFilePicker({suggestedName:'products.js',types:[{description:'JavaScript',accept:{'text/javascript':['.js']}}]});
+      const w=await handle.createWritable(); await w.write(content); await w.close();
+      toast('✅ تم الحفظ! حدّث الصفحة لرؤية المنتجات'); return;
+    }catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  downloadBlob(new Blob([content],{type:'text/javascript'}),'products.js');
+  toast('⬇ تم تحميل products.js — استبدل الملف القديم بنفس المجلد ثم حدّث الصفحة');
+});
+$('backupBtn').addEventListener('click',()=>{
+  downloadBlob(new Blob([JSON.stringify({products:list},null,2)],{type:'application/json'}),'products-backup.json');
+  toast('⬇ تم تحميل النسخة الاحتياطية JSON');
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return;
+  f.text().then(txt=>{
+    try{
+      const data=JSON.parse(txt); const arr=Array.isArray(data)?data:data.products;
+      if(!Array.isArray(arr)) throw 0;
+      list=arr; saveDraft(); resetForm(); toast('✅ تم استيراد '+arr.length+' منتجاً');
+    }catch(err){ toast('⚠️ ملف غير صالح'); }
+  });
+});
+$('resetAllBtn').addEventListener('click',()=>{
+  if(!confirm('استرجاع القائمة الأصلية من products.js؟ ستفقد التعديلات غير المحفوظة.'))return;
+  list=clone(PRODUCTS||[]); try{localStorage.removeItem('aj_admin_draft');}catch(e){}
+  resetForm(); toast('↺ تمت الاسترجاع');
+});
+
+resetForm();
+</script>
+</body>
+</html>
