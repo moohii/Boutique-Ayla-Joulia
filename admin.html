@@ -89,6 +89,8 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
 
+  <p id="draftStatus" style="display:none;background:#fdecea;border:1px solid #e57373;color:#8c1d18;font-weight:700;border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem"></p>
+
   <div class="steps">
     <b>كيف تضيف منتجاً جديداً؟</b><br>
     ① املأ الخانات على اليسار (الاسم، السعر، المقاسات، والصورة) ثم اضغط <b>«حفظ المنتج»</b>.<br>
@@ -212,17 +214,26 @@ let toastT;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
-let list=[];
+let list=clone(PRODUCTS||[]);
 try{
   const draft=localStorage.getItem('aj_admin_draft');
-  list = draft ? JSON.parse(draft) : clone(PRODUCTS||[]);
+  if(draft){
+    const d=JSON.parse(draft);
+    if(Array.isArray(d) && d.length){
+      const missing=list.filter(p=>!d.some(x=>x.id===p.id));
+      list=d;
+      missing.forEach(p=>{ const fi=(PRODUCTS||[]).findIndex(x=>x.id===p.id); list.splice(Math.max(0,Math.min(fi<0?list.length:fi,list.length)),0,p); });
+    }
+  }
 }catch(e){ list=clone(PRODUCTS||[]); }
 if(!Array.isArray(list)) list=clone(PRODUCTS||[]);
 let editIdx=-1, currentImgs=[];
-function saveDraft(){ try{localStorage.setItem('aj_admin_draft',JSON.stringify(list));}catch(e){} }
+function saveDraft(){ try{localStorage.setItem('aj_admin_draft',JSON.stringify(list)); const w=document.getElementById('draftStatus'); if(w) w.style.display='none'; }catch(e){ const w=document.getElementById('draftStatus'); if(w){ w.style.display='block'; w.textContent='⚠️ تحذير: ذاكرة مسودة المتصفح ممتلئة، لن تُحفظ تعديلاتك عند إغلاق الصفحة! اضغط «حفظ في products.js» الآن ثم استبدل الملف بنفس المجلد.'; } toast('⚠️ ذاكرة المتصفح ممتلئة — احفظ في products.js الآن!'); } }
 function fmtPrice(p){ return p.price>0 ? (p.price.toLocaleString('fr-DZ')+' دج')+(p.old?` <span class="old">${p.old.toLocaleString('fr-DZ')} دج</span>`:'') : 'السعر عند التأكيد 💬'; }
 
+function markDirty(){ const dirty=JSON.stringify(list)!==JSON.stringify(PRODUCTS||[]); const b=$('saveBtn'); if(b){ b.textContent=dirty?'💾 حفظ في products.js ⚠️ تغييرات غير محفوظة في الملف':'💾 حفظ في products.js'; b.style.background=dirty?'#d35400':''; } }
 function renderList(){
+  markDirty();
   const q=$('listSearch').value.trim().toLowerCase();
   $('countLabel').textContent='عدد المنتجات: '+list.length+(editIdx>=0?' — تعديل: '+(list[editIdx]?.name||''):'');
   $('plist').innerHTML=list.map((p,i)=>{
@@ -269,12 +280,12 @@ document.querySelectorAll('[data-addsize]').forEach(b=>b.addEventListener('click
 function compressImage(file,cb){
   const url=URL.createObjectURL(file); const img=new Image();
   img.onload=()=>{
-    const max=1000; let w=img.width,h=img.height;
+    const max=900; let w=img.width,h=img.height;
     if(Math.max(w,h)>max){ const r=max/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
     const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
     cv.getContext('2d').drawImage(img,0,0,w,h);
     URL.revokeObjectURL(url);
-    cb(cv.toDataURL('image/jpeg',0.82));
+    cb(cv.toDataURL('image/jpeg',0.8));
   };
   img.src=url;
 }
@@ -374,7 +385,7 @@ $('saveBtn').addEventListener('click',async()=>{
     try{
       const handle=await window.showSaveFilePicker({suggestedName:'products.js',types:[{description:'JavaScript',accept:{'text/javascript':['.js']}}]});
       const w=await handle.createWritable(); await w.write(content); await w.close();
-      toast('✅ تم الحفظ! حدّث الصفحة لرؤية المنتجات'); return;
+      try{localStorage.removeItem('aj_admin_draft');}catch(e){} markDirty(); toast('✅ تم الحفظ! حدّث الصفحة لرؤية المنتجات'); return;
     }catch(e){ if(e && e.name==='AbortError') return; }
   }
   downloadBlob(new Blob([content],{type:'text/javascript'}),'products.js');
