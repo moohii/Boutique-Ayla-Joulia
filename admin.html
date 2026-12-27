@@ -42,6 +42,7 @@ button{font-family:inherit;cursor:pointer}
 .pv-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
 .pv-card .imgw{position:relative;height:300px;background:#f3ece7}
 .pv-card img{width:100%;height:100%;object-fit:cover}
+.img-thumbs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}.img-thumbs .th{position:relative;width:72px;height:90px;border-radius:8px;overflow:hidden;border:2px solid #d8cbb8;cursor:pointer;background:#f3ece7}.img-thumbs .th.main{border-color:#c2436b}.img-thumbs img{width:100%;height:100%;object-fit:cover}.img-thumbs .th button{position:absolute;top:4px;left:4px;width:20px;height:20px;border:none;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:.65rem;cursor:pointer;line-height:1}.img-thumbs .cnt{position:absolute;bottom:4px;right:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.62rem;font-weight:700;padding:.08rem .4rem;border-radius:999px}.img-thumbs .main-tag{position:absolute;bottom:4px;left:4px;background:#c2436b;color:#fff;font-size:.58rem;font-weight:700;padding:.08rem .4rem;border-radius:999px}
 .pv-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .7rem;border-radius:999px}
 .pv-body{padding:1rem 1.1rem}
 .pv-cat{font-size:.72rem;color:var(--pink-dark);font-weight:800}
@@ -160,9 +161,10 @@ button{font-family:inherit;cursor:pointer}
       </div>
 
       <div class="field">
-        <label>صورة المنتج *</label>
-        <div class="drop" id="drop">📸 اضغط لاختيار صورة من جهازك<br><small style="font-weight:600;color:var(--muted)">أو اسحبها وأفلتها هنا — ستُضغط تلقائياً</small></div>
-        <input type="file" id="fFile" accept="image/*" hidden>
+        <label>صور المنتج * (عدة صور ممكنة — الأولى هي الرئيسية)</label>
+        <div class="drop" id="drop">📸 اضغط لاختيار صورة أو عدة صور من جهازك<br><small style="font-weight:600;color:var(--muted)">أو اسحبها وأفلتها هنا — ستُضغط تلقائياً</small></div>
+        <div class="img-thumbs" id="imgThumbs"></div>
+        <input type="file" id="fFile" accept="image/*" multiple hidden>
         <input id="fImgUrl" placeholder="...أو الصق رابط صورة https://" dir="ltr" style="text-align:left;margin-top:.6rem">
       </div>
 
@@ -216,7 +218,7 @@ try{
   list = draft ? JSON.parse(draft) : clone(PRODUCTS||[]);
 }catch(e){ list=clone(PRODUCTS||[]); }
 if(!Array.isArray(list)) list=clone(PRODUCTS||[]);
-let editIdx=-1, currentImg="";
+let editIdx=-1, currentImgs=[];
 function saveDraft(){ try{localStorage.setItem('aj_admin_draft',JSON.stringify(list));}catch(e){} }
 function fmtPrice(p){ return p.price>0 ? (p.price.toLocaleString('fr-DZ')+' دج')+(p.old?` <span class="old">${p.old.toLocaleString('fr-DZ')} دج</span>`:'') : 'السعر عند التأكيد 💬'; }
 
@@ -226,10 +228,10 @@ function renderList(){
   $('plist').innerHTML=list.map((p,i)=>{
     if(q && !(p.name.toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q))) return '';
     return `<div class="pitem" draggable="true" data-drag="${i}">
-      <img src="${p.img||''}" alt="" onerror="this.style.opacity=.3">
+      <img src="${(p.imgs&&p.imgs[0])||p.img||''}" alt="" onerror="this.style.opacity=.3">
       <div class="b">
         <h4>${p.name}</h4>
-        <div class="m">${p.cat||''} • ${p.price>0?p.price.toLocaleString('fr-DZ')+' دج':'بدون سعر'} • ${(p.sizes||[]).join(', ')}</div>
+        <div class="m">${p.cat||''} • ${p.price>0?p.price.toLocaleString('fr-DZ')+' دج':'بدون سعر'} • ${(p.sizes||[]).join(', ')}${(p.imgs&&p.imgs.length>1)?' • 📷'+p.imgs.length+' صور':''}</div>
         <div class="acts">
           <button data-edit="${i}">✏️ تعديل</button>
           <button data-dup="${i}">⧉ تكرار</button>
@@ -246,14 +248,14 @@ function renderList(){
 $('listSearch').addEventListener('input',renderList);
 
 function updatePreview(){
-  const img=currentImg||$('fImgUrl').value.trim();
+  const img=currentImgs[0]||$('fImgUrl').value.trim();
   $('pvImg').src=img||'';
   $('pvName').textContent=$('fName').value||'اسم المنتج';
   $('pvCat').textContent=$('fCat').value||'التصنيف';
   const price=parseFloat($('fPrice').value)||0, old=parseFloat($('fOld').value)||0;
   $('pvPrice').innerHTML=fmtPrice({price,old});
   const b=$('fBadge').value.trim();
-  $('pvBadge').style.display=b?'block':'none'; $('pvBadge').textContent=b;
+  $('pvBadge').style.display=b?'block':'none'; $('pvBadge').textContent=b; renderImgThumbs();
 }
 ['fName','fCat','fPrice','fOld','fBadge','fImgUrl'].forEach(id=>$(id).addEventListener('input',updatePreview));
 
@@ -276,27 +278,31 @@ function compressImage(file,cb){
   };
   img.src=url;
 }
+function renderImgThumbs(){
+  $('imgThumbs').innerHTML=currentImgs.map((im,i)=>`<div class="th${i===0?' main':''}" title="اضغط لجعلها الرئيسية"><img src="${im}" alt=""><span class="cnt">${i+1}</span><button type="button" data-rmimg="${i}" title="حذف الصورة">✕</button>${i===0?'<span class="main-tag">رئيسية</span>':''}</div>`).join('');
+}
+$('imgThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rmimg]');if(b){currentImgs.splice(+b.dataset.rmimg,1);updatePreview();return;}const th=e.target.closest('.th');if(th){const i=[...$('imgThumbs').children].indexOf(th);if(i>0){const [it]=currentImgs.splice(i,1);currentImgs.unshift(it);updatePreview();}}});
+function addCurrentUrl(){const u=$('fImgUrl').value.trim();if(u&&!currentImgs.includes(u)){currentImgs.push(u);$('fImgUrl').value='';updatePreview();}}
 $('drop').addEventListener('click',()=>$('fFile').click());
-$('fFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; compressImage(f,d=>{ currentImg=d; $('fImgUrl').value=''; updatePreview(); toast('📸 تم تحميل الصورة بنجاح'); }); });
+$('fFile').addEventListener('change',e=>{ const fs=[...e.target.files]; if(!fs.length)return; let n=0; fs.forEach(f=>compressImage(f,d=>{ currentImgs.push(d); if(++n===fs.length){ updatePreview(); toast('📸 تم تحميل '+fs.length+' صورة بنجاح'); } })); e.target.value=''; });
 $('drop').addEventListener('dragover',e=>{e.preventDefault();});
-$('drop').addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) compressImage(f,d=>{ currentImg=d; $('fImgUrl').value=''; updatePreview(); toast('📸 تم تحميل الصورة بنجاح'); }); });
-$('fImgUrl').addEventListener('input',()=>{ currentImg=''; });
+$('drop').addEventListener('drop',e=>{ e.preventDefault(); const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')); if(!fs.length)return; let n=0; fs.forEach(f=>compressImage(f,d=>{ currentImgs.push(d); if(++n===fs.length){ updatePreview(); toast('📸 تم تحميل '+fs.length+' صورة بنجاح'); } })); });
+$('fImgUrl').addEventListener('change',addCurrentUrl); $('fImgUrl').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addCurrentUrl(); } });
 
 function fillForm(p){
   $('fName').value=p.name||''; $('fCat').value=p.cat||''; $('fPrice').value=p.price||''; $('fOld').value=p.old||'';
   $('fBadge').value=p.badge||''; $('fRating').value=String(p.rating||5); $('fSizes').value=(p.sizes||[]).join(', ');
   $('fDesc').value=p.desc||'';
-  if(p.img && p.img.startsWith('data:')){ currentImg=p.img; $('fImgUrl').value=''; }
-  else { currentImg=''; $('fImgUrl').value=p.img||''; }
+  currentImgs=(p.imgs&&p.imgs.length)?[...p.imgs]:((p.img)?[p.img]:[]); $('fImgUrl').value='';
   updatePreview();
 }
-function resetForm(){ editIdx=-1; $('formTitle').textContent='➕ إضافة منتج جديد'; $('pform').reset(); currentImg=''; updatePreview(); renderList(); }
+function resetForm(){ editIdx=-1; $('formTitle').textContent='➕ إضافة منتج جديد'; $('pform').reset(); currentImgs=[]; updatePreview(); renderList(); }
 $('resetFormBtn').addEventListener('click',resetForm);
 
 $('pform').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fName').value.trim();
-  const img=currentImg||$('fImgUrl').value.trim();
+  addCurrentUrl(); const imgs=[...currentImgs]; const img=imgs[0]||'';
   if(!name){ toast('⚠️ اكتب اسم المنتج'); $('fName').focus(); return; }
   if(!img){ toast('⚠️ أضف صورة المنتج (ارفع صورة أو الصق رابطاً)'); return; }
   const sizes=$('fSizes').value.split(',').map(s=>s.trim()).filter(Boolean);
@@ -307,7 +313,7 @@ $('pform').addEventListener('submit',e=>{
     rating:parseInt($('fRating').value)||5,
     sizes: sizes.length?sizes:['Standard'],
     badge:$('fBadge').value.trim()||undefined,
-    img, desc:$('fDesc').value.trim()
+    img, ...(imgs.length>1?{imgs}:{}), desc:$('fDesc').value.trim()
   };
   const old=parseFloat($('fOld').value)||0; if(old>0) item.old=old;
   if(editIdx>=0){ list[editIdx]=item; toast('✅ تم تحديث المنتج في القائمة'); }

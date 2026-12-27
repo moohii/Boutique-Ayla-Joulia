@@ -116,6 +116,7 @@ img{max-width:100%;display:block}
 .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .pcard:hover .pcard-img img{transform:scale(1.05)}
 .badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:.35rem .7rem;border-radius:999px}
+.img-count{position:absolute;bottom:10px;right:10px;background:rgba(20,16,18,.72);color:#fff;font-size:.68rem;font-weight:700;padding:.22rem .55rem;border-radius:999px;pointer-events:none}
 .fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-size:.95rem}
 .fav.active{color:#d63a63}
 .pcard .cat{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.9rem}
@@ -196,6 +197,10 @@ footer a:hover{color:#f2b8cc}
 .modal-body{padding:1.4rem}
 .pv{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
 .pv img{width:100%;height:400px;object-fit:cover;border-radius:10px}
+.pv-thumbs{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.pv-thumbs button{width:64px;height:80px;border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;background:none;cursor:pointer}
+.pv-thumbs button.sel{border-color:var(--pink)}
+.pv-thumbs button img{width:100%;height:100%;object-fit:cover;border-radius:0}
 .pv h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;line-height:1.25}
 .pv p{color:var(--muted);font-size:.92rem;margin-top:.4rem}
 .label{font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin:1rem 0 .45rem}
@@ -352,6 +357,7 @@ footer a:hover{color:#f2b8cc}
     <a href="#shop" data-goto-cat="مخمل وقاطيفة">مخمل وقاطيفة</a>
     <a href="#shop" data-goto-cat="Primark & Disney">Primark &amp; Disney</a>
     <a href="#shop" data-goto-cat="Hoodies & Onesies">هوديز وبيجامات قطعة واحدة</a>
+    <a href="#shop" data-goto-cat="أطفال">أطفال</a>
   </div>
 </div>
 
@@ -507,7 +513,7 @@ footer a:hover{color:#f2b8cc}
   <div class="modal-box">
     <div class="modal-head"><h3 id="pvTitle"></h3><button class="x" data-close>✕</button></div>
     <div class="modal-body"><div class="pv">
-      <img id="pvImg" alt="صورة المنتج">
+      <div><img id="pvImg" alt="صورة المنتج"><div class="pv-thumbs" id="pvThumbs"></div></div>
       <div>
         <h3 id="pvName"></h3>
         <p id="pvDesc"></p>
@@ -619,8 +625,8 @@ function render(){
   $("#grid").innerHTML=list.length?list.map(p=>`
     <article class="pcard rv in">
       <div class="pcard-img">
-        <img src="${p.img}" alt="${pname(p)}" loading="lazy">
-        ${p.badge?`<span class="badge">${trBadge(p.badge)}</span>`:""}
+        <img src="${pmain(p)}" alt="${pname(p)}" loading="lazy">
+        ${pimgs(p).length>1?`<span class="img-count">📷 ${pimgs(p).length}</span>`:""}${p.badge?`<span class="badge">${trBadge(p.badge)}</span>`:""}
         <button class="fav ${favs.includes(p.id)?'active':''}" data-fav="${p.id}">${favs.includes(p.id)?'❤️':'🤍'}</button>
       </div>
       <div class="cat">${catLabel(p.cat)}</div>
@@ -644,7 +650,8 @@ $("#grid").addEventListener("click",e=>{
 
 function openProduct(id){
   pvProduct=prod(id); pvQtyVal=1; pvSize=pvProduct.sizes.length===1?pvProduct.sizes[0]:null;
-  $("#pvImg").src=pvProduct.img; $("#pvImg").alt=pname(pvProduct);
+  $("#pvImg").src=pmain(pvProduct); $("#pvImg").alt=pname(pvProduct);
+  $("#pvThumbs").innerHTML=pimgs(pvProduct).map((im,ix)=>`<button type="button" class="${ix===0?'sel':''}" data-thumb="${ix}"><img src="${im}" alt=""></button>`).join("");
   $("#pvName").textContent=pname(pvProduct); $("#pvDesc").textContent=pvProduct.desc||"";
   $("#pvTitle").textContent=pname(pvProduct);
   $("#pvPriceRow").innerHTML=pvProduct.price>0?`<span class="price" style="font-family:'Cormorant Garamond';font-size:1.4rem">${fmt(pvProduct.price)}</span>`:`<span class="price-tbc">${t('on_request')}</span>`;
@@ -653,6 +660,7 @@ function openProduct(id){
   openModal("#productModal");
 }
 $("#pvSizes").addEventListener("click",e=>{const b=e.target.closest(".size"); if(!b)return; document.querySelectorAll("#pvSizes .size").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pvSize=b.dataset.size;});
+$("#pvThumbs").addEventListener("click",e=>{const b=e.target.closest("[data-thumb]");if(!b)return;const im=pimgs(pvProduct)[+b.dataset.thumb];if(im)$("#pvImg").src=im;document.querySelectorAll("#pvThumbs button").forEach(x=>x.classList.toggle("sel",x===b));});
 $("#pvPlus").onclick=()=>{pvQtyVal=Math.min(10,pvQtyVal+1);$("#pvQty").textContent=pvQtyVal;};
 $("#pvMinus").onclick=()=>{pvQtyVal=Math.max(1,pvQtyVal-1);$("#pvQty").textContent=pvQtyVal;};
 function addToCart(id,size,qty){const f=cart.find(c=>c.id===id&&c.size===size); if(f)f.qty=Math.min(10,f.qty+qty); else cart.push({id,size,qty}); saveCart(); renderCart(); toast(t('added'));}
@@ -667,7 +675,7 @@ function renderCart(){
   document.querySelectorAll(".js-cart-count").forEach(el=>el.textContent=count);
   $("#drawerCount").textContent=count?`(${count})`:"";
   $("#cartItems").innerHTML=cart.length?cart.map((c,i)=>{const p=prod(c.id);return `
-    <div class="citem"><img src="${p.img}" alt="${pname(p)}">
+    <div class="citem"><img src="${pmain(p)}" alt="${pname(p)}">
       <div class="citem-info"><h4>${pname(p)}</h4><div class="meta">${t('size_label')} ${c.size}${p.price>0?" · "+fmt(p.price):" · "+t('price_req')}</div>
       <div class="qty"><button data-dec="${i}">−</button><span>${c.qty}</span><button data-inc="${i}">+</button></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>
       <strong>${p.price>0?fmt(p.price*c.qty):"—"}</strong></div>`;}).join("")
@@ -746,7 +754,8 @@ const CAT_LABELS={
   "بولير شتوي":{fr:"Polaires",en:"Fleece",ar:"بولير شتوي"},
   "مخمل وقاطيفة":{fr:"Velours",en:"Velvet",ar:"مخمل وقاطيفة"},
   "Primark & Disney":{fr:"Primark & Disney",en:"Primark & Disney",ar:"Primark & Disney"},
-  "Hoodies & Onesies":{fr:"Hoodies & Grenouillères",en:"Hoodies & Onesies",ar:"هوديز وبيجامات قطعة واحدة"}
+  "Hoodies & Onesies":{fr:"Hoodies & Grenouillères",en:"Hoodies & Onesies",ar:"هوديز وبيجامات قطعة واحدة"},
+  "أطفال":{fr:"Enfants",en:"Kids",ar:"أطفال"}
 };
 const BADGE_LABELS={
   "Pack Spécial":{fr:"Pack Spécial",en:"Pack Special",ar:"باك خاص"},
@@ -764,6 +773,8 @@ const BADGE_LABELS={
 };
 function trBadge(b){let m=BADGE_LABELS[b];if(!m){const k=Object.keys(BADGE_LABELS).find(k=>k.toLowerCase()===String(b).toLowerCase());m=k?BADGE_LABELS[k]:undefined;}return m?(m[LANG]||m.fr):b;}
 function pname(p){const n=(p&&p.name)||"";if(!n.includes(" | "))return n;const parts=n.split(" | ").map(s=>s.trim());const arPart=parts.find(s=>/[\u0600-\u06FF]/.test(s));const latPart=parts.find(s=>/[A-Za-z]/.test(s)&&!/[\u0600-\u06FF]/.test(s));return LANG==="ar"?(arPart||parts[0]):(latPart||parts[0]);}
+function pimgs(p){return (p&&Array.isArray(p.imgs)&&p.imgs.length)?p.imgs:((p&&p.img)?[p.img]:[]);}
+function pmain(p){const a=pimgs(p);return a.length?a[0]:"";}
 let LANG="ar"; try{ LANG=localStorage.getItem('patike_lang')||'ar'; }catch(e){}
 if(!I18N[LANG]) LANG="ar";
 function t(k){ return (I18N[LANG]&&I18N[LANG][k])||I18N.fr[k]||k; }
@@ -842,7 +853,7 @@ function showSlide(i,instant){
   const f=FEATURED[scIdx], p=prod(f.id);
   const img=$("#scImg");
   const apply=()=>{
-    img.src=p.img; img.alt=pname(p);
+    img.src=pmain(p); img.alt=pname(p);
     $("#scName").textContent=pname(p);
     $("#scMeta").textContent=catLabel(p.cat)+" · "+p.sizes.join(" / ");
     $("#scAdd").textContent=t('add_bag');
