@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="0aYc66rn3dUyrZ9t0ZpZu8TlSJuZcBTzsLOP8pIDENo">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta theme-color="#f0567f">
 <title>Boutique Ayla & Joulia | Pyjamas Femme Hiver, Polaire & Velours — Alger, Algérie</title>
 <meta name="description" content="Boutique Ayla & Joulia — Pyjamas Femme Alger : بيجامات نسائية الجزائر الشتوية، بولير وقطيفة، توصيل 58 ولاية والدفع عند الاستلام.">
 <meta property="og:type" content="website">
@@ -14,6 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Boutique Ayla & Joulia","description":"Boutique de pyjamas féminins d'hiver à Alger, Algérie — livraison 58 wilayas, paiement à la livraison.","url":"https://boutique-ayla-joulia.vercel.app/","image":"https://boutique-ayla-joulia.vercel.app/images/logo.png","address":{"@type":"PostalAddress","addressLocality":"Alger Centre","addressCountry":"DZ"},"openingHours":"Mo-Su 09:00-21:00","areaServed":"Algérie"}
 </script>
 <link rel="icon" href="images/logo.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -895,6 +899,19 @@ new IntersectionObserver(es=>{ es.forEach(en=>{ scVisible=en.isIntersecting; if(
 showSlide(0,true);
 
 applyLang();
+
+// Register Service Worker for PWA functionality
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('SW registered: scope', registration.scope);
+      })
+      .catch(registrationError => {
+        console.error('SW registration failed:', registrationError);
+      });
+  });
+}
 </script>
 </body>
 </html>
